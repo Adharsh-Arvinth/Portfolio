@@ -1,74 +1,191 @@
+const $ = (selector) => document.querySelector(selector);
 const profile = "https://github.com/Adharsh-Arvinth/";
-const personalLinks = { movies: "", photos: "" };
-for (const [id, url] of Object.entries(personalLinks)) {
-  if (!url) continue;
-  const link = document.createElement("a");
-  link.href = url;
-  link.textContent =
-    id === "movies" ? "My Letterboxd diary ↗" : "View photography ↗";
-  document.getElementById(id).replaceChildren(link);
-}
 const projects = [
   {
     id: "quantum",
     name: "Self-healing quantum ML",
-    type: "Machine learning",
-    mark: "ψ",
+    category: "Quantum machine learning",
     repo: "Adaptive-Self-Healing-Framework-for-Quantum-Machine-Learning",
     demo: "https://adaptive-self-healing-framework-for.vercel.app/",
-    copy: "Training a quantum classifier can go wrong before its final score reveals the problem. This framework monitors training, diagnoses faults and rehearses a repair in a digital twin. The live lab lets you inject a fault and follow the recovery.",
+    description:
+      "When a quantum classifier starts to fail, this framework reads its training signals, diagnoses the fault and rehearses a repair in a digital twin. Open the live lab to inject a fault and follow the recovery.",
+    panel: "#28110e",
+    line: "#ff7654",
+    states: ["Healthy", "Fault", "Recovery"],
+    notes: [
+      "A falling loss curve illustrates a classifier learning over successive steps.",
+      "A sudden spike interrupts the downward trend. The detector looks for a change in the training signals.",
+      "After a repair, loss can begin to fall again. Compare the shape on either side of the spike.",
+    ],
   },
   {
     id: "acoustic",
     name: "Acoustic Session Guard",
-    type: "Signal processing",
-    mark: "∿",
+    category: "Signal processing",
     repo: "Acoustic-session-guard-using-doppler-effect",
-    copy: "Can a computer tell when someone has walked away? This project uses Doppler shifts and FFT spectral analysis to sense motion and presence, then automatically locks the session.",
+    description:
+      "This project detects presence through changes in reflected sound. FFT spectral analysis measures the Doppler shift as someone moves, allowing the computer to lock a session after they leave.",
+    panel: "#132724",
+    line: "#97e9c4",
+    states: ["Still", "Approaching", "Leaving"],
+    notes: [
+      "The reflected signal is centred on the reference frequency.",
+      "Movement towards the source shifts the reflected peak towards higher frequencies.",
+      "Movement away shifts the reflected peak towards lower frequencies.",
+    ],
   },
   {
     id: "retrieval",
     name: "Agentic Code Intelligence",
-    type: "Information retrieval",
-    mark: "{ }",
+    category: "Information retrieval",
     repo: "agentic-code-intelligence",
-    copy: "A natural-language query rarely matches the exact words in a codebase. This system combines semantic and lexical retrieval to find Python solutions, reranks the candidates and keeps a version-aware index.",
+    description:
+      "A developer’s question rarely uses the same words as the code it describes. This system combines semantic and lexical search, then reranks candidate Python solutions against a version-aware index.",
+    panel: "#191c34",
+    line: "#bab7ff",
+    states: ["Retrieve", "Rerank"],
+    notes: [
+      "A query retrieves candidate solutions across the index. The illuminated paths show a sample candidate set.",
+      "Reranking narrows that set to the strongest matches for the query.",
+    ],
   },
 ];
-const list = document.querySelector("#projects");
-for (const p of projects) {
-  const row = document.createElement("a");
-  row.className = "project";
-  row.href = "#project-" + p.id;
-  row.innerHTML =
-    '<span class="thumb" aria-hidden="true">' +
-    p.mark +
-    "</span><span><strong>" +
-    p.name +
-    "</strong><small>" +
-    p.type +
-    '</small></span><span class="arrow" aria-hidden="true">↗</span>';
-  list.append(row);
-}
-const dialog = document.querySelector("dialog");
-let opener = null;
-function closeDetail() {
-  if (history.state?.portfolioDetail) history.back();
-  else {
-    history.replaceState(null, "", "#work");
-    syncDetail();
-    document.querySelector("#work").scrollIntoView();
-  }
-}
-list.addEventListener("click", (e) => {
-  const link = e.target.closest("a");
-  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  opener = link;
-  history.pushState({ portfolioDetail: true }, "", link.hash);
-  syncDetail();
+const personalLinks = { movies: "", photos: "" };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const lens = $(".lens img");
+$("#zoom").addEventListener("input", (e) =>
+  lens.style.setProperty("--scale", 1.04 + (e.target.value - 100) / 100),
+);
+$(".hero").addEventListener("pointermove", (e) => {
+  if (reduced.matches || e.pointerType !== "mouse") return;
+  const bounds = e.currentTarget.getBoundingClientRect();
+  lens.style.setProperty(
+    "--pan",
+    ((e.clientX - bounds.left) / bounds.width - 0.5) * 14 + "px",
+  );
+  lens.style.setProperty(
+    "--rise",
+    ((e.clientY - bounds.top) / bounds.height - 0.5) * 10 + "px",
+  );
 });
-function syncDetail() {
+function chooseInterest(id) {
+  const movies = id === "movies";
+  document
+    .querySelectorAll("[data-interest]")
+    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.interest === id));
+  $(".viewfinder").classList.toggle("photo", !movies);
+  const text = $("#interest-copy");
+  if (personalLinks[id]) {
+    const a = document.createElement("a");
+    a.href = personalLinks[id];
+    a.textContent = movies
+      ? "Visit my Letterboxd ↗"
+      : "Open my photo gallery ↗";
+    text.replaceChildren(a);
+  } else
+    text.textContent = movies
+      ? "Film diary · Letterboxd link coming soon."
+      : "Photo journal · Gallery coming soon.";
+}
+document
+  .querySelectorAll("[data-interest]")
+  .forEach((b) => (b.onclick = () => chooseInterest(b.dataset.interest)));
+chooseInterest("movies");
+function line(points, opacity = 1, width = 1) {
+  return (
+    '<polyline points="' +
+    points +
+    '" fill="none" stroke="currentColor" opacity="' +
+    opacity +
+    '" stroke-width="' +
+    width +
+    '"/>'
+  );
+}
+function diagram(project, state) {
+  const parts = [];
+  if (project.id === "retrieval") {
+    for (let i = 0; i < 14; i++) {
+      const y = 15 + i * 9;
+      const selected = state === 0 ? i % 3 === 1 : i === 4;
+      parts.push(
+        line(
+          "35,76 155," + y + " 244," + (32 + (i % 5) * 22) + " 336,76",
+          selected ? 0.95 : 0.22,
+          selected ? 2.4 : 1,
+        ),
+      );
+      parts.push('<circle cx="155" cy="' + y + '" r="3" fill="currentColor"/>');
+    }
+  } else {
+    const quantum = project.id === "quantum";
+    for (let layer = 0; layer < 23; layer++) {
+      const points = [];
+      const depth = layer / 22;
+      for (let i = 0; i < 128; i++) {
+        const x = i / 127;
+        let y;
+        if (quantum) {
+          const surge =
+            state === 1
+              ? Math.max(0, x - 0.47) * 78
+              : state === 2
+                ? 29 * Math.exp(-Math.pow((x - 0.62) / 0.09, 2))
+                : 0;
+          y =
+            35 +
+            43 * (1 - Math.exp(-4 * x)) +
+            6 * Math.sin(x * 26 + depth * 3) * Math.exp(-x * 2) -
+            surge;
+        } else {
+          const peak = 0.5 + [0, 0.16, -0.16][state];
+          y =
+            69 -
+            53 * Math.exp(-Math.pow((x - peak - depth * 0.045) / 0.072, 2)) +
+            2 * Math.sin(70 * x + 5 * depth);
+        }
+        points.push(
+          (16 + x * 295 + depth * 35).toFixed(1) +
+            "," +
+            (y + depth * 48).toFixed(1),
+        );
+      }
+      parts.push(line(points.join(" "), 0.36 + depth * 0.6, 1.1));
+    }
+  }
+  return (
+    '<svg aria-hidden="true" viewBox="0 0 370 150" preserveAspectRatio="xMidYMid meet">' +
+    parts.join("") +
+    "</svg>"
+  );
+}
+const list = $("#projects");
+for (const p of projects) {
+  const a = document.createElement("a");
+  a.className = "project";
+  a.href = "#project-" + p.id;
+  a.style.setProperty("--panel", p.panel);
+  a.style.setProperty("--line", p.line);
+  a.innerHTML =
+    '<div class="plate">' +
+    diagram(p, 0) +
+    '</div><div><span class="ptype">' +
+    p.category +
+    "</span><h3>" +
+    p.name +
+    '</h3></div><span class="arrow" aria-hidden="true">↗</span>';
+  list.append(a);
+}
+const dialog = $("dialog");
+let opener = null;
+function showState(p, index) {
+  $("#study").innerHTML = diagram(p, index);
+  $("#caption").textContent = p.notes[index];
+  Array.from($("#choices").children).forEach((b, i) =>
+    b.setAttribute("aria-pressed", i === index),
+  );
+}
+function sync() {
   const p = projects.find((item) => location.hash === "#project-" + item.id);
   if (!p) {
     if (dialog.open) {
@@ -77,102 +194,55 @@ function syncDetail() {
     }
     return;
   }
-  document.querySelector("#detail-title").textContent = p.name;
-  document.querySelector("#detail-type").textContent = p.type;
-  document.querySelector("#detail-copy").textContent = p.copy;
-  const links = document.querySelector("#links");
-  links.replaceChildren();
+  $("#detail-title").textContent = p.name;
+  $("#detail-category").textContent = p.category;
+  $("#description").textContent = p.description;
+  $("#study").style.setProperty("--panel", p.panel);
+  $("#study").style.setProperty("--line", p.line);
+  $("#links").replaceChildren();
   for (const [label, url] of [
     ["Open live lab ↗", p.demo],
     ["View source ↗", profile + p.repo],
   ]) {
-    if (!url) continue;
-    const a = document.createElement("a");
-    a.href = url;
-    a.textContent = label;
-    links.append(a);
+    if (url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = label;
+      $("#links").append(a);
+    }
   }
+  $("#choices").replaceChildren();
+  p.states.forEach((name, index) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => showState(p, index);
+    $("#choices").append(b);
+  });
+  showState(p, 0);
   if (!dialog.open) dialog.showModal();
 }
-document.querySelector("#close").onclick = closeDetail;
-dialog.addEventListener("cancel", (e) => {
+list.addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  opener = link;
+  history.pushState({ portfolioDetail: true }, "", link.hash);
+  sync();
+});
+function closeDetail() {
+  if (history.state?.portfolioDetail) history.back();
+  else {
+    history.replaceState(null, "", "#work");
+    sync();
+    $("#work").scrollIntoView();
+    $("#projects a").focus({ preventScroll: true });
+  }
+}
+$("#close").onclick = closeDetail;
+dialog.oncancel = (e) => {
   e.preventDefault();
   closeDetail();
-});
-window.addEventListener("hashchange", syncDetail);
-window.addEventListener("popstate", syncDetail);
-syncDetail();
-
-// Render deterministic orbital ribbons on demand, including one settled frame for reduced motion.
-const canvas = document.querySelector("canvas"),
-  ctx = canvas.getContext("2d");
-const figure = document.querySelector("#art"),
-  reduce = matchMedia("(prefers-reduced-motion: reduce)");
-let angle = 0.38,
-  target = angle,
-  frame = 0;
-function draw() {
-  const w = figure.clientWidth,
-    h = figure.clientHeight,
-    dpr = Math.min(devicePixelRatio, 1.5);
-  if (
-    canvas.width !== Math.round(w * dpr) ||
-    canvas.height !== Math.round(h * dpr)
-  ) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-  }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = "#08152e";
-  ctx.fillRect(0, 0, w, h);
-  const scale = Math.min(w * 0.45, h * 0.52);
-  ctx.translate(w * 0.5, h * 0.47);
-  for (let ring = 0; ring < 100; ring++) {
-    const v = (ring * Math.PI * 2) / 100;
-    ctx.beginPath();
-    for (let i = 0; i <= 140; i++) {
-      const u = (i * Math.PI * 2) / 140,
-        twist = v + u * 2,
-        radius = 0.72 + 0.21 * Math.cos(twist);
-      const x = radius * Math.cos(u),
-        y = radius * Math.sin(u),
-        z = 0.32 * Math.sin(twist) + 0.36 * Math.sin(2 * u);
-      const rx = x * Math.cos(angle) - z * Math.sin(angle),
-        rz = x * Math.sin(angle) + z * Math.cos(angle);
-      const sx = (rx + 0.22 * y) * scale,
-        sy = (y * 0.54 + rz * 0.76) * scale;
-      if (i === 0) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
-    }
-    ctx.strokeStyle =
-      "hsla(" +
-      (218 + 15 * Math.sin(v)) +
-      ",100%," +
-      (52 + (27 * (1 + Math.cos(v))) / 2) +
-      "%,.69)";
-    ctx.lineWidth = 0.74;
-    ctx.stroke();
-  }
-}
-function animate() {
-  angle += reduce.matches ? target - angle : (target - angle) * 0.18;
-  draw();
-  frame = Math.abs(target - angle) > 0.008 ? requestAnimationFrame(animate) : 0;
-}
-function rotate(next) {
-  target = next;
-  if (!frame) frame = requestAnimationFrame(animate);
-}
-document.querySelector("#rotate").onclick = () => rotate(target + 0.72);
-let drag = null;
-canvas.addEventListener("pointerdown", (event) => {
-  drag = { x: event.clientX, angle: target };
-  canvas.setPointerCapture(event.pointerId);
-});
-canvas.addEventListener("pointermove", (event) => {
-  if (drag) rotate(drag.angle + (event.clientX - drag.x) * 0.012);
-});
-canvas.addEventListener("lostpointercapture", () => {
-  drag = null;
-});
-new ResizeObserver(draw).observe(figure);
+};
+window.addEventListener("hashchange", sync);
+window.addEventListener("popstate", sync);
+sync();
