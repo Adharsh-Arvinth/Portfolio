@@ -1,0 +1,38 @@
+const escape = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+const link = (label, url, cls = "") =>
+  url
+    ? `<a class="${cls}" href="${escape(url)}">${escape(label)} <span aria-hidden="true">↗</span></a>`
+    : "";
+const asset = (value) => "%BASE_URL%" + escape(value);
+const title = (text) => `<h2>${escape(text)}<span>.</span></h2>`;
+export function metadata(c) {
+  return `<title>${escape(c.title)}</title><meta name="description" content="${escape(c.description)}"><link rel="canonical" href="${escape(c.siteUrl)}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(c.title)}"><meta property="og:description" content="${escape(c.description)}"><meta property="og:url" content="${escape(c.siteUrl)}"><meta property="og:image" content="${escape(new URL(c.ogImage, c.siteUrl))}"><meta name="twitter:card" content="summary_large_image">`;
+}
+function artwork(p) {
+  if (p.image)
+    return `<img src="${asset(p.image)}" alt="${escape(p.alt)}" width="1280" height="800" loading="lazy">`;
+  return `<div class="data-art" role="img" aria-label="${escape(p.alt)}">${Array.from({ length: 32 }, (_, i) => `<i style="--i:${i};--height:${10 + ((i * 47) % 85)}%"></i>`).join("")}<b>↗</b></div>`;
+}
+export function render(c) {
+  const { labels: l } = c;
+  return `<a href="#main" class="skip">${escape(l.skip)}</a><div class="start" aria-hidden="true">${"<i></i>".repeat(5)}</div><div class="cursor" aria-hidden="true"></div>
+<header><a class="mark" href="#main"><i></i>${escape(c.brand)}</a><nav aria-label="${escape(c.brand)}">${c.navigation.map(([id, label]) => `<a href="#${id}">${escape(label)}</a>`).join("")}</nav>${link(l.github, c.contact.socials[0]?.url, "header-link")}</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="sculpture" aria-hidden="true"><div class="fallback"></div><canvas></canvas></div><div class="hero-grid"></div>
+<div class="hero-copy"><p class="eyebrow"><i></i>${escape(c.hero.role)}</p><h1 aria-label="${escape(c.name.join(" "))}">${c.name.map((word) => `<span aria-hidden="true"><b>${escape(word)}</b></span>`).join("")}</h1></div>
+<div class="hero-foot"><a href="#about" class="scroll"><span aria-hidden="true">↓</span>${escape(l.scroll)}</a><p>${escape(c.hero.aside)}</p><p>${escape(c.hero.location)}</p></div></section>
+<section id="about" class="section about"><div class="eyebrow">${escape(c.about.title)}</div><div><p class="statement">${c.about.lines.map((line) => `<span class="line"><span>${escape(line)}</span></span>`).join(" ")}</p><p class="muted">${escape(c.about.detail)}</p><dl class="stats">${c.about.stats.map((s) => `<div><dd data-number="${s.value}" data-suffix="${escape(s.suffix)}">${s.value}${escape(s.suffix)}</dd><dt>${escape(s.label)}</dt></div>`).join("")}</dl></div></section>
+<section id="work"><div class="section work-heading">${title(c.work.title)}</div><div class="work-window"><div class="work-track">${c.work.projects.map((p, i) => `<article class="project" id="project-${i + 1}"><div class="project-text"><div class="eyebrow"><i></i>${escape(p.type)}</div><h3>${escape(p.title)}</h3><p>${escape(p.description)}</p><ul class="tags">${p.tags.map((t) => `<li>${escape(t)}</li>`).join("")}</ul><div class="links">${link(l.source, p.source)}${link(l.live, p.demo)}</div></div><figure>${artwork(p)}<figcaption><strong${/^\d+(\.\d+)?%?$/.test(p.metric) ? ` data-number="${Number.parseFloat(p.metric)}" data-suffix="${p.metric.endsWith("%") ? "%" : ""}"` : ""}>${escape(p.metric)}</strong><span>${escape(p.metricLabel)}</span></figcaption></figure></article>`).join("")}</div><div class="work-nav" role="group" aria-label="${escape(c.work.title)}">${c.work.projects.map((p, i) => `<button type="button" data-project="${i}" aria-label="${escape(p.title)}" aria-pressed="${i === 0}">${String(i + 1).padStart(2, "0")}</button>`).join("")}</div></div></section>
+<section class="section skills">${title(c.skills.title)}<p class="muted">${escape(c.skills.note)}</p><div class="skill-grid">${c.skills.groups.map((g, i) => `<article><h3>${escape(g.name)}</h3><div class="signal" aria-hidden="true">${Array.from({ length: 27 }, (_, j) => `<i style="--height:${15 + ((j * 37 + i * 31) % 80)}%;--delay:${j * 13}ms"></i>`).join("")}</div><ul class="tags">${g.items.map((v) => `<li>${escape(v)}</li>`).join("")}</ul></article>`).join("")}</div></section>
+<section class="section research">${title(c.research.title)}<div class="podium">${c.research.entries.map((r) => `<article><div class="eyebrow"><i></i>${escape(r.type)}</div><h3>${escape(r.title)}</h3><p>${escape(r.description)}</p>${r.links.map((a) => link(a.label, a.url)).join("")}</article>`).join("")}</div></section>
+<section id="offscreen" class="section movies">${title(c.movies.title)}<p class="muted">${escape(c.movies.subtitle)}</p><div class="film-strip" tabindex="0" aria-label="${escape(c.movies.title)}" data-lenis-prevent><p class="film-status" role="status">${escape(c.LETTERBOXD_USERNAME ? c.movies.loading : c.movies.offline)}</p></div><div class="film-nav" hidden><button data-film="-1" aria-label="${escape(l.previous)}">←</button><button data-film="1" aria-label="${escape(l.next)}">→</button></div>${link(l.filmProfile, c.LETTERBOXD_USERNAME ? `https://letterboxd.com/${encodeURIComponent(c.LETTERBOXD_USERNAME)}/` : "", "film-profile")}<small class="tmdb muted" hidden>${escape(l.tmdb)}</small></section>
+<section class="section photo">${title(c.photography.title)}<p class="muted">${escape(c.photography.subtitle)}</p><div class="finder"><div class="aperture"></div>${c.photography.frames.map((f) => `<img src="${asset(f.image)}" alt="${escape(f.alt)}" loading="lazy" hidden>`).join("")}<button class="shutter" aria-label="${escape(l.shutter)}" type="button"><i></i></button><span class="frame-status" aria-live="polite">${escape(c.PHOTOGRAPHY_URL ? "" : c.photography.placeholder)}</span></div>${link(l.photoLink, c.PHOTOGRAPHY_URL)}</section>
+<section id="contact" class="section contact">${title(c.contact.title)}<p>${escape(c.contact.detail)}</p>${link(c.contact.cta, c.contact.email ? `mailto:${c.contact.email}` : c.contact.socials[0]?.url, "magnet")}<div class="links">${c.contact.socials.map((a) => link(a.label, a.url)).join("")}${c.contact.resume ? `<a href="${asset(c.contact.resume)}" download>${escape(l.resume)} ↓</a>` : ""}</div></section></main><footer><a class="mark" href="#main"><i></i>${escape(c.brand)}</a><a href="#main">${escape(l.top)} ↑</a></footer>`;
+}

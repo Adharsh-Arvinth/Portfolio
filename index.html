@@ -3,112 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#100e0d" />
-    <meta
-      name="description"
-      content="Adharsh Arvinth — machine learning projects, cinema and photography."
-    />
-    <title>Adharsh Arvinth — Work & Offscreen</title>
+    <meta name="theme-color" content="#101011" />
+    <meta name="color-scheme" content="dark" />
+    <!--metadata-->
     <link rel="icon" href="data:," />
     <link
       rel="preload"
-      href="./display.ttf"
+      href="%BASE_URL%display.ttf"
       as="font"
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css" />
-    <script defer src="./portfolio.js"></script>
   </head>
   <body>
-    <a class="skip" href="#work">Skip to projects</a>
-    <main id="top">
-      <section class="hero">
-        <header>
-          <a href="#top" class="brand" aria-label="Adharsh Arvinth home"
-            >A<span>/</span>A</a
-          >
-          <nav aria-label="Primary">
-            <a href="#work">Work</a><a href="#offscreen">Offscreen</a
-            ><a href="https://github.com/Adharsh-Arvinth">GitHub ↗</a>
-          </nav>
-        </header>
-        <div class="lens">
-          <img
-            src="./optics.jpg"
-            alt="Exploded cinema lens with red optical glass"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="hero-copy">
-          <p class="discipline"><i></i> Data science / Machine learning</p>
-          <h1>ADHARSH<br />ARVINTH<span>.</span></h1>
-          <p class="intro">
-            MTech Data Science at VIT.<br />Exploring how intelligent systems
-            learn, fail, and recover.
-          </p>
-        </div>
-        <div class="hero-foot">
-          <a href="#work" class="down"><b>↓</b> Explore the work</a
-          ><label class="zoom"
-            >Lens zoom
-            <input
-              id="zoom"
-              type="range"
-              min="100"
-              max="145"
-              value="100"
-              aria-label="Lens zoom percentage"
-          /></label>
-        </div>
-      </section>
-      <section id="work" class="work">
-        <div class="head">
-          <h2>Selected work<span>.</span></h2>
-          <p>Three engineering studies</p>
-        </div>
-        <div id="projects"></div>
-      </section>
-      <section id="offscreen" class="offscreen">
-        <div class="off-copy">
-          <p class="discipline"><i></i> Away from the lab</p>
-          <h2>Offscreen<span>.</span></h2>
-          <div class="switch" role="group" aria-label="Interests">
-            <button data-interest="movies" aria-pressed="true">Movies</button
-            ><button data-interest="photos" aria-pressed="false">
-              Photography
-            </button>
-          </div>
-          <p id="interest-copy" aria-live="polite"></p>
-        </div>
-        <div class="viewfinder" aria-hidden="true">
-          <img src="./optics.jpg" alt="" loading="lazy" /><span></span>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <a class="brand" href="#top" aria-label="Back to top">A<span>/</span>A</a
-      ><a href="https://github.com/Adharsh-Arvinth">Find me on GitHub ↗</a
-      ><a href="#top">Top ↑</a>
-    </footer>
-    <dialog aria-labelledby="detail-title">
-      <div class="detail-head">
-        <span id="detail-category"></span
-        ><button id="close" aria-label="Close case study">Close ×</button>
-      </div>
-      <div class="detail-body">
-        <div>
-          <h2 id="detail-title"></h2>
-          <p id="description"></p>
-          <div id="links"></div>
-        </div>
-        <div class="experiment">
-          <div class="chart" id="study"></div>
-          <p id="model-label">Interactive illustration</p>
-          <div id="choices" role="group" aria-label="Illustration state"></div>
-          <p id="caption" aria-live="polite"></p>
-        </div>
-      </div>
-    </dialog>
+    <!--portfolio-->
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
