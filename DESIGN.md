@@ -7,3 +7,5 @@ The visual system uses warm white on graphite with one burnt-red accent. Barlow 
 Selected Work keeps its interactive covers, direct case-study links and mobile swipe support. Photography retains its native mobile strip and its desktop depth sequence. Contact keeps email first. Offscreen reaches Photography when the film feed is unconfigured.
 
 The first viewport is now a Three.js flight through a spatial field of copper-colored fibers. A single perspective camera advances and banks with scroll progress. Phone layouts use a shorter journey, fewer fibers and a lower pixel ratio. A still rendered from the same scene loads as a fallback. The featured project follows the opening.
+
+The featured project uses a replayable Canvas motion graphic to illustrate fault detection, repair and recovery. It plays once on entry, settles when it leaves the viewport, and shows the completed trace for reduced motion. The hero name uses a short masked reveal and remains selectable HTML.

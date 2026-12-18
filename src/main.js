@@ -2,6 +2,7 @@ import "./style.css";
 import "./photo-gallery.css";
 import "./project-shelf.css";
 import "./featured-project.css";
+import "./recovery-motion.css";
 import "./flight-hero.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
@@ -10,6 +11,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CONFIG } from "../config.js";
 import { mountPhotoGallery } from "./photo-gallery.js";
 import { mountProjectShelf } from "./project-shelf.js";
+import { mountRecoveryMotion } from "./recovery-motion.js";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
@@ -21,6 +23,7 @@ if (!reduced.matches) {
     .catch(() => {});
 }
 mountProjectShelf($(".project-shelf"), reduced);
+mountRecoveryMotion($(".recovery-motion"), reduced);
 const effects = gsap.matchMedia();
 effects.add(
   "(min-width: 761px) and (min-height: 660px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
@@ -123,6 +126,15 @@ function animateNumber(element) {
   });
 }
 effects.add("(prefers-reduced-motion: no-preference)", () => {
+  if (window.scrollY < 40 && !location.hash) {
+    gsap.from(".flight-hero h1 b", {
+      yPercent: 106,
+      stagger: 0.09,
+      duration: 0.72,
+      ease: "power3.out",
+      clearProps: "transform",
+    });
+  }
   gsap.fromTo(
     ".featured-image img",
     { scale: 1.11, yPercent: -3 },

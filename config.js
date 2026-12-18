@@ -60,6 +60,17 @@ export const CONFIG = {
       cta: "Open the live lab",
       image: "featured-quantum-lab.jpg",
       alt: "Dashboard from the live self-healing quantum machine learning lab",
+      motion: {
+        title: "From fault to recovery",
+        note: "Illustrated training loss",
+        axis: "Training steps",
+        replay: "Replay",
+        phases: [
+          ["Detect", "A sudden loss spike flags a fault."],
+          ["Repair", "A recovery action is tested."],
+          ["Recover", "Training settles after the repair."],
+        ],
+      },
     },
     openProject: "View project",
     previousProject: "Previous project preview",

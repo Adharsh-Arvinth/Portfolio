@@ -47,6 +47,7 @@ function renderFeatured(work) {
       <p>${escape(featured.summary)}</p>
       <div class="featured-actions">${link(featured.cta, project.demo, "featured-live")}<a href="#project-archive">${escape(work.indexLabel)} <span aria-hidden="true">↓</span></a></div>
     </div>
+    ${renderRecoveryMotion(featured.motion)}
     <figure class="featured-image"><img src="${asset(featured.image)}" alt="${escape(featured.alt)}" width="1440" height="900" loading="lazy" decoding="async"></figure>
   </article>`;
 }
@@ -56,6 +57,14 @@ function renderProjectShelf(work) {
     <div class="shelf-preview" hidden><div class="shelf-stage">${work.projects.map((project, index) => `<div class="shelf-panel" id="shelf-panel-${index}" hidden><figure class="shelf-cover">${artwork(project)}<figcaption>${escape(project.type)}</figcaption></figure><a class="shelf-open" data-work-jump="${index}" href="#project-${index + 1}">${escape(work.openProject)} <span aria-hidden="true">↗</span></a></div>`).join("")}</div>
     <div class="shelf-controls"><button type="button" data-shelf-step="-1" aria-label="${escape(work.previousProject)}">←</button><output aria-live="polite"></output><button type="button" data-shelf-step="1" aria-label="${escape(work.nextProject)}">→</button></div></div>
   </div>`;
+}
+
+function renderRecoveryMotion(motion) {
+  return `<figure class="recovery-motion" aria-labelledby="recovery-title">
+    <div class="recovery-head"><div><h3 id="recovery-title">${escape(motion.title)}</h3><p>${escape(motion.note)}</p></div><button type="button" class="recovery-replay" hidden><span aria-hidden="true">↻</span> ${escape(motion.replay)}</button></div>
+    <div class="recovery-plot" aria-hidden="true"><canvas></canvas><span>${escape(motion.axis)} →</span></div>
+    <figcaption><ol>${motion.phases.map(([title, detail]) => `<li><strong>${escape(title)}</strong><span>${escape(detail)}</span></li>`).join("")}</ol></figcaption>
+  </figure>`;
 }
 
 function renderPhotography(photo) {
