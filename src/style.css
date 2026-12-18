@@ -91,14 +91,12 @@ a:hover {
 .mark,
 nav,
 .header-link,
-.hero-foot,
 .work-nav,
 .tags,
 dt,
 figcaption,
 .links,
-footer,
-.frame-status {
+footer {
   font: 13px/1.35 var(--mono);
 }
 .eyebrow {
@@ -159,23 +157,6 @@ nav a,
   align-items: center;
   overflow: hidden;
   padding: 75px var(--pad);
-}
-.hero-grid {
-  z-index: -3;
-  position: absolute;
-  inset: 72px var(--pad) 70px;
-  background:
-    linear-gradient(
-      90deg,
-      transparent calc(25% - 1px),
-      #ffffff12 25%,
-      transparent calc(25% + 1px),
-      transparent calc(75% - 1px),
-      #ffffff12 75%,
-      transparent calc(75% + 1px)
-    ),
-    linear-gradient(transparent 49.9%, #ffffff10 50%, transparent 50.1%);
-  border-inline: 1px solid #ffffff13;
 }
 .hero-copy {
   position: relative;
@@ -238,18 +219,6 @@ h1 span:nth-child(2) {
 .sculpture.ready .fallback {
   opacity: 0;
 }
-.hero-foot {
-  position: absolute;
-  bottom: 22px;
-  left: var(--pad);
-  right: var(--pad);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  padding-top: 13px;
-}
 .scroll {
   display: flex;
   gap: 8px;
@@ -265,27 +234,6 @@ h1 span:nth-child(2) {
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--red);
-}
-.start {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: none;
-  place-content: center;
-  grid-auto-flow: column;
-  gap: 12px;
-  background: #101011;
-  pointer-events: none;
-}
-.start i {
-  width: clamp(22px, 5vw, 58px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #392221;
-}
-.start i.on {
-  background: var(--red);
-  box-shadow: 0 0 26px #ff493c6b;
 }
 .cursor {
   display: none;
@@ -506,28 +454,6 @@ figcaption strong {
 .skill-grid h3 {
   font-size: 45px;
 }
-.signal {
-  height: 100px;
-  display: flex;
-  align-items: end;
-  gap: 4px;
-  margin: 18px 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 23px,
-    #ffffff26 24px
-  );
-}
-.signal i {
-  flex: 1;
-  height: var(--height);
-  background: var(--red);
-  transform-origin: bottom;
-  transition: transform 0.45s var(--delay) cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.signal.wait i {
-  transform: scaleY(0.04);
-}
 .skills > .muted,
 .movies > .muted,
 .photo > .muted {
@@ -655,12 +581,6 @@ footer {
   .sculpture {
     inset: 3% -28% 20% -18%;
   }
-  .hero-foot p:nth-child(2) {
-    display: none;
-  }
-  .hero-foot {
-    font-size: 11px;
-  }
   .about,
   .project,
   .skill-grid,
@@ -687,9 +607,6 @@ footer {
   }
 }
 @media (max-width: 365px) {
-  .hero-foot p:last-child {
-    display: none;
-  }
   nav {
     gap: 8px;
   }
@@ -705,7 +622,6 @@ footer {
 }
 
 .fallback {
-  background: url("/sculpture.png") center / contain no-repeat;
   mask-image: none;
   opacity: 0.84;
   transform: perspective(900px) rotateY(var(--preview-angle, 0deg)) scale(1.13);
@@ -749,19 +665,6 @@ footer {
   align-self: center;
   overflow-wrap: anywhere;
 }
-.hero-grid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.09;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 3px,
-    #9b776a70 4px,
-    transparent 5px
-  );
-  pointer-events: none;
-}
 @media (max-width: 760px) {
   .fallback {
     transform: perspective(900px) translateY(-4%)
@@ -795,50 +698,6 @@ footer {
   align-content: end;
   padding-block: 100px 135px;
 }
-.hero-media,
-.hero-media::after,
-.hero-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero-media {
-  overflow: clip;
-  z-index: -1;
-}
-.hero-media img {
-  object-fit: cover;
-  object-position: center 57%;
-}
-.hero-foreground {
-  visibility: hidden;
-  mask-image: linear-gradient(163deg, transparent 54%, #000 77%);
-}
-.hero-runway--active {
-  min-height: 152svh;
-}
-.hero-runway--active .hero {
-  position: sticky;
-  top: 0;
-}
-.hero-runway--active .hero-media img {
-  transform-origin: 74% 52%;
-}
-.hero-runway--active .hero-foreground {
-  visibility: visible;
-}
-@media (max-width: 760px) {
-  .hero-runway--active {
-    min-height: 128svh;
-  }
-}
-.hero-media::after {
-  content: "";
-  background:
-    linear-gradient(0deg, #090909 0%, #09090942 46%, transparent 64%),
-    linear-gradient(90deg, #0a0a0a8f, transparent 78%);
-}
 .hero-copy {
   padding-top: 0;
 }
@@ -860,14 +719,6 @@ footer {
 }
 header {
   border-color: #ffffff50;
-}
-.hero-foot {
-  color: #e0dbd4;
-  border-color: #ffffff42;
-}
-.hero-foot .scroll span {
-  border-color: #ffffff68;
-  color: #fff;
 }
 
 .about,
@@ -942,22 +793,6 @@ header {
 .podium article + article {
   margin-top: 26px;
 }
-.signal-lab {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(20px, 5vw, 80px);
-  padding-block: clamp(58px, 8vw, 115px);
-  background: #171316;
-}
-.signal-copy h2 {
-  font-size: clamp(57px, 8vw, 127px);
-}
-.signal-copy p {
-  margin-top: 20px;
-  max-width: 33ch;
-  color: var(--muted);
-}
 .sculpture-stage {
   position: relative;
   isolation: isolate;
@@ -971,24 +806,12 @@ header {
   inset: 0;
   z-index: 0;
 }
-.signal-lab .sculpture-tools {
-  position: static;
-  align-items: start;
-  margin-top: 22px;
-  min-height: 68px;
-}
-.signal-lab .fallback {
-  transform: perspective(900px) rotateY(var(--preview-angle, 0deg)) scale(1.08);
-}
 
 @media (max-width: 760px) {
   .hero {
     align-content: end;
     min-height: 560px;
     padding-bottom: 116px;
-  }
-  .hero-media img {
-    object-position: 66% 54%;
   }
   .hero-copy h1 {
     display: block;
@@ -997,16 +820,7 @@ header {
   .hero-copy h1 span + span {
     margin-top: 0.03em;
   }
-  .hero-media::after {
-    background: linear-gradient(
-      0deg,
-      #0a0a0a 0%,
-      #0a0a0a9c 43%,
-      transparent 76%
-    );
-  }
-  .about,
-  .signal-lab {
+  .about {
     grid-template-columns: 1fr;
   }
   .work-index a {
@@ -1020,5 +834,138 @@ header {
   }
   .sculpture-stage {
     aspect-ratio: 1.2;
+  }
+}
+
+/* The landing is a single editorial composition with a tactile monogram. */
+body > header {
+  color: #191719;
+  border-color: #c9c2b8;
+}
+.hero {
+  min-height: min(740px, 100svh);
+  height: auto;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  gap: clamp(20px, 5vw, 85px);
+  padding: 115px var(--pad) 62px;
+  background: #f0ede6;
+  color: #191719;
+}
+.hero-copy {
+  pointer-events: auto;
+  max-width: none;
+}
+.hero-copy .eyebrow {
+  color: #57504b;
+  margin-bottom: 18px;
+}
+.hero-copy .eyebrow span {
+  color: #a5281d;
+}
+.hero-copy h1 {
+  display: block;
+  font-size: clamp(65px, 11vw, 173px);
+  line-height: 0.81;
+}
+.hero-copy h1 span + span {
+  margin-top: 0.05em;
+}
+.hero-summary {
+  margin-top: 24px;
+  max-width: 37ch;
+  color: #4c4642;
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+.hero-work {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  background: #211d1c;
+  color: #fffaf3;
+  padding: 12px 17px;
+  min-height: 44px;
+  margin-top: 22px;
+  font-weight: 700;
+}
+.hero-work span {
+  color: #ff8d78;
+}
+.hero .sculpture-stage {
+  background: radial-gradient(ellipse at 55% 43%, #ebe0d2, #ddd4c6 75%);
+  border: 1px solid #c6bbae;
+  aspect-ratio: 1.06;
+}
+.hero .sculpture {
+  inset: 0;
+}
+.hero .fallback {
+  opacity: 1;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: #b8251a;
+  font: 700 clamp(175px, 29vw, 430px) / 1 var(--display);
+  text-shadow:
+    0.024em 0.019em #721f13,
+    0.044em 0.033em #542017;
+  transform: perspective(900px) rotate(-7deg)
+    rotateY(var(--preview-angle, 0deg));
+}
+.hero .sculpture.ready .fallback {
+  opacity: 0;
+}
+.hero .sculpture-tools {
+  bottom: 12px;
+  right: 12px;
+  top: auto;
+  align-items: end;
+}
+.hero .sculpture-tools > span {
+  color: #4c4642;
+}
+.hero .sculpture-rotate {
+  background: #f0ede6;
+  color: #211d1c;
+  border-color: #a19485;
+}
+.about {
+  background: #171516;
+  color: #f4f0e8;
+  --line: #454043;
+  --muted: #c7bfb9;
+  --red: #ff694e;
+}
+.about .statement .line + .line {
+  color: #c7bfb9;
+}
+.podium article + article {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-block: 93px 28px;
+    gap: 25px;
+  }
+  .hero-copy h1 {
+    display: flex;
+    font-size: clamp(39px, 12vw, 85px);
+  }
+  .hero-copy h1 span + span {
+    margin-top: 0;
+  }
+  .hero-copy .eyebrow {
+    margin-bottom: 13px;
+  }
+  .hero-summary {
+    margin-top: 12px;
+  }
+  .hero-work {
+    margin-top: 16px;
+  }
+  .hero .sculpture-stage {
+    aspect-ratio: 1.38;
   }
 }

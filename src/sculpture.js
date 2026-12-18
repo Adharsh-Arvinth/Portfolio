@@ -5,13 +5,11 @@ import {
   Group,
   PointLight,
   AmbientLight,
-  TorusGeometry,
+  ExtrudeGeometry,
+  Shape,
+  Path,
   Mesh,
   MeshStandardMaterial,
-  Points,
-  PointsMaterial,
-  BufferGeometry,
-  Float32BufferAttribute,
 } from "three";
 
 export function mountSculpture(root, reduced) {
@@ -33,55 +31,56 @@ export function mountSculpture(root, reduced) {
     group = new Group();
   const camera = new PerspectiveCamera(33, 1, 0.1, 60);
   camera.position.z = 11;
-  scene.add(group, new AmbientLight(0xff887e, 1.25));
-  const key = new PointLight(0xff624b, 110, 20);
+  scene.add(group, new AmbientLight(0xfff4ea, 1.45));
+  const key = new PointLight(0xffefe2, 120, 20);
   key.position.set(-3, 3, 5);
   scene.add(key);
   const rim = new PointLight(0xfff1eb, 75, 18);
   rim.position.set(3, -2, 4);
   scene.add(rim);
-  for (let i = 0; i < 12; i++) {
-    const ring = new Mesh(
-      new TorusGeometry(1.5 + i * 0.046, i % 4 === 0 ? 0.039 : 0.014, 6, 128),
-      new MeshStandardMaterial({
-        color: i % 4 === 0 ? 0xff3b2d : 0x97403b,
-        metalness: 0.35,
-        roughness: 0.36,
-      }),
-    );
-    ring.position.z = (i - 5.5) * 0.16;
-    ring.rotation.y = (i - 5.5) * 0.026;
-    group.add(ring);
-  }
-  const coordinates = [];
-  for (let i = 0; i < (touch ? 900 : 2200); i++) {
-    const a = i * 2.399963,
-      b = i * 0.133,
-      r = 1.64 + 0.37 * Math.cos(b);
-    coordinates.push(
-      r * Math.cos(a),
-      r * Math.sin(a),
-      0.52 * Math.sin(b) + 0.26 * Math.sin(a * 3),
-    );
-  }
-  const points = new BufferGeometry();
-  points.setAttribute("position", new Float32BufferAttribute(coordinates, 3));
-  group.add(
-    new Points(
-      points,
-      new PointsMaterial({
-        color: 0xff5642,
-        size: 0.024,
-        transparent: true,
-        opacity: 0.78,
-      }),
-    ),
-  );
+  const monogram = new Shape();
+  monogram.moveTo(-1.8, -1.42);
+  monogram.lineTo(-0.38, 1.65);
+  monogram.lineTo(0.38, 1.65);
+  monogram.lineTo(1.8, -1.42);
+  monogram.lineTo(1.03, -1.42);
+  monogram.lineTo(0.73, -0.77);
+  monogram.lineTo(-0.73, -0.77);
+  monogram.lineTo(-1.03, -1.42);
+  monogram.closePath();
+
+  const counter = new Path();
+  counter.moveTo(0, 0.82);
+  counter.lineTo(-0.47, -0.19);
+  counter.lineTo(0.47, -0.19);
+  counter.closePath();
+  monogram.holes.push(counter);
+
+  const geometry = new ExtrudeGeometry(monogram, {
+    depth: 0.48,
+    bevelEnabled: true,
+    bevelSegments: 3,
+    steps: 1,
+    bevelSize: 0.07,
+    bevelThickness: 0.07,
+  });
+  geometry.center();
+  const face = new MeshStandardMaterial({
+    color: 0xee3c28,
+    roughness: 0.28,
+    metalness: 0.15,
+  });
+  const edge = new MeshStandardMaterial({
+    color: 0x853027,
+    roughness: 0.38,
+    metalness: 0.22,
+  });
+  group.add(new Mesh(geometry, [face, edge]));
   let visible = true,
     pending = 0,
-    targetX = 0.56,
-    targetY = -0.61;
-  group.rotation.set(targetX, targetY, -0.32);
+    targetX = 0.16,
+    targetY = -0.45;
+  group.rotation.set(targetX, targetY, -0.13);
   function draw() {
     pending = 0;
     const ease = reduced.matches ? 1 : 0.14;
@@ -147,7 +146,7 @@ export function mountSculpture(root, reduced) {
       return;
     }
     if (e.pointerType !== "mouse") return;
-    targetX = 0.56 + (e.clientY / innerHeight - 0.5) * 0.49;
+    targetX = 0.16 + (e.clientY / innerHeight - 0.5) * 0.49;
     targetY = restY + (e.clientX / innerWidth - 0.5) * 1.2;
     request();
   });

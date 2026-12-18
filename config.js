@@ -6,7 +6,7 @@ export const CONFIG = {
   description:
     "Data science, machine learning research and selected engineering work by Adharsh Arvinth.",
   siteUrl: "https://adharsh-telemetry.vercel.app/",
-  ogImage: "circuit.jpg",
+  ogImage: "quantum.webp.jpg",
   navigation: [
     ["about", "About"],
     ["work", "Work"],
@@ -15,7 +15,7 @@ export const CONFIG = {
   ],
   labels: {
     skip: "Skip to content",
-    scroll: "Scroll to explore",
+    scroll: "Explore my work",
     github: "GitHub",
     source: "Source",
     live: "Live demo",
@@ -31,14 +31,12 @@ export const CONFIG = {
   },
   hero: {
     role: "Data science / ML research",
-    location: "VIT Vellore, India",
-    aside: "Machine learning, from signal to system.",
+    location: "India",
+    aside:
+      "I build machine learning tools for search, vision, and systems that adapt.",
     rotate: "Rotate in 3D",
-    drag: "Drag the rings",
+    drag: "Drag to rotate",
     pointer: "Move your cursor",
-    sculptureTitle: "Signal in motion",
-    sculptureCopy:
-      "A small experiment in making data feel physical. The rings follow your cursor or a swipe.",
   },
   about: {
     title: "About",
@@ -47,7 +45,7 @@ export const CONFIG = {
       "Give me a noisy signal or a stubborn search query and I’ll probably lose track of time.",
     ],
     detail:
-      "I study MTech Integrated CSE (Data Science) at VIT Vellore. Offscreen, I’m usually watching a film or looking for a reason to take my camera out.",
+      "I study MTech Integrated CSE (Data Science). Offscreen, I’m usually watching a film or looking for a reason to take my camera out.",
     stats: [
       { value: 2, suffix: "", label: "Published patents" },
       { value: 25.59, suffix: "%", label: "NDCG@10 · MTEB AppsRetrieval" },
@@ -139,8 +137,7 @@ export const CONFIG = {
       {
         type: "Published patents",
         title: "Two published patents",
-        description:
-          "Publication references will appear here once the official records are supplied.",
+        description: "",
         links: [],
       },
       {

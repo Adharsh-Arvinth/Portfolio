@@ -14,33 +14,6 @@ const all = (selector) => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 gsap.registerPlugin(ScrollTrigger);
 mountProjectShelf($(".project-shelf"), reduced);
-if (!reduced.matches) {
-  const start = $(".start");
-  if (
-    window.scrollY < 20 &&
-    !location.hash &&
-    !sessionStorage.getItem("telemetry-start")
-  ) {
-    sessionStorage.setItem("telemetry-start", "true");
-    start.style.display = "grid";
-    const lights = all(".start i");
-    const sequence = gsap.timeline({ onComplete: () => start.remove() });
-    lights.forEach((light, index) =>
-      sequence.call(() => light.classList.add("on"), [], index * 0.115),
-    );
-    sequence.call(
-      () => lights.forEach((light) => light.classList.remove("on")),
-      [],
-      0.67,
-    );
-    sequence.to(start, { opacity: 0, duration: 0.27 }, 0.76);
-    sequence.from(
-      ".hero h1 b",
-      { yPercent: 105, duration: 0.76, stagger: 0.085, ease: "expo.out" },
-      0.82,
-    );
-  } else start.remove();
-}
 const effects = gsap.matchMedia();
 effects.add(
   "(min-width: 761px) and (min-height: 660px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
@@ -142,49 +115,6 @@ function animateNumber(element) {
     },
   });
 }
-effects.add(
-  {
-    motion: "(prefers-reduced-motion: no-preference) and (min-height: 600px)",
-    phone: "(max-width: 760px)",
-  },
-  ({ conditions }) => {
-    if (!conditions.motion) return;
-    const mobile = conditions.phone;
-    const runway = $(".hero-runway");
-    runway.classList.add("hero-runway--active");
-    const camera = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: runway,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: mobile ? true : 0.2,
-      },
-    });
-    camera
-      .to(
-        ".hero-distance",
-        {
-          scale: mobile ? 1.17 : 1.22,
-          xPercent: mobile ? -1 : -3,
-          yPercent: -2,
-        },
-        0,
-      )
-      .to(
-        ".hero-foreground",
-        {
-          scale: mobile ? 1.29 : 1.4,
-          xPercent: mobile ? -2 : -5,
-          yPercent: 3,
-          rotation: mobile ? 0.5 : 1.2,
-        },
-        0,
-      )
-      .to(".hero-copy", { y: -22, opacity: 0.76, duration: 0.3 }, 0.2);
-    return () => runway.classList.remove("hero-runway--active");
-  },
-);
 effects.add("(prefers-reduced-motion: no-preference)", () => {
   gsap.from(".statement .line>span", {
     yPercent: 100,
@@ -210,13 +140,11 @@ effects.add("(prefers-reduced-motion: no-preference)", () => {
       reveal.unobserve(entry.target);
     }
   });
-  all(".signal,.stats,.project").forEach((element) => {
-    if (element.matches(".signal")) element.classList.add("wait");
+  all(".stats,.project").forEach((element) => {
     reveal.observe(element);
   });
   return () => {
     reveal.disconnect();
-    all(".signal").forEach((el) => el.classList.remove("wait"));
   };
 });
 if (
