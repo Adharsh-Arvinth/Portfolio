@@ -218,7 +218,7 @@ export const CONFIG = {
       "Have a project, a research idea, or a film I should watch? Drop me a line.",
     cta: "Email me",
     email: "adharsharvinth2108@gmail.com",
-    resume: "",
+    resume: "adharsh-arvinth-resume.pdf",
     socials: [{ label: "GitHub", url: git }],
   },
 };
