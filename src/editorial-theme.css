@@ -1,0 +1,186 @@
+:root {
+  --paper: #f6f5f0;
+  --ink: #111b2b;
+  --line: #344358;
+  --muted: #bfccda;
+  --red: #ee5145;
+  --ice: #e2edf7;
+  --nav-height: 64px;
+}
+body > header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: var(--nav-height);
+  padding-inline: var(--pad);
+  color: #142234;
+  background: #f6f5f0f7;
+  border-bottom: 1px solid #b8c8d5;
+}
+body > header nav {
+  gap: clamp(9px, 2.4vw, 35px);
+}
+body > header a:hover {
+  color: #a82d28;
+}
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+}
+.flight-chapter,
+.hero.flight-hero {
+  background: #dbe7ef;
+  color: #111b2b;
+}
+.flight-world {
+  background: radial-gradient(
+    ellipse at 64% 36%,
+    #f1f8ff,
+    #d6e6f4 69%,
+    #c4d6e8
+  );
+}
+.flight-chapter:not(.flight-active) .flight-world {
+  background: #dbe7ef url("/flight-still.jpg") center / cover no-repeat;
+}
+.flight-world::after {
+  background:
+    linear-gradient(0deg, #e2edf7 0%, #e2edf7b0 29%, transparent 63%),
+    linear-gradient(90deg, #e2edf766, transparent 65%);
+}
+.flight-hero .eyebrow,
+.flight-hero .hero-summary,
+.flight-active .flight-hint {
+  color: #273d54;
+}
+.flight-hero .hero-copy h1 {
+  letter-spacing: -0.027em;
+}
+.flight-hero .hero-work,
+.featured-actions .featured-live {
+  background: #ad2f2a;
+  color: #fff;
+}
+.flight-hint span {
+  color: #ad2f2a;
+}
+.featured-project {
+  border-color: #b9cbd8;
+  background: var(--paper);
+  color: #142234;
+  padding-block: clamp(46px, 6.8vw, 106px);
+}
+.featured-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(27px, 5vw, 76px);
+  max-width: 1430px;
+  margin-inline: auto;
+}
+.featured-intro {
+  text-align: left;
+  margin: 0;
+}
+.featured-intro .eyebrow {
+  color: #a82d28;
+}
+.featured-intro h2 {
+  font-size: clamp(51px, 7.2vw, 112px);
+  text-wrap: wrap;
+}
+.featured-intro > p:not(.eyebrow) {
+  margin-inline: 0;
+  color: #35465a;
+}
+.featured-actions {
+  justify-content: start;
+  gap: 7px;
+}
+.featured-image {
+  border-color: #bdc7cf;
+  width: 100%;
+}
+.recovery-motion {
+  margin: clamp(28px, 5vw, 65px) auto 0;
+  color: #f6f5f0;
+  background: #18283e;
+  border-color: #385274;
+}
+.recovery-head,
+.recovery-motion li,
+.recovery-motion li + li {
+  border-color: #385274;
+}
+.recovery-head p,
+.recovery-plot > span,
+.recovery-motion li span {
+  color: #cad9e6;
+}
+.recovery-replay {
+  background: #213652;
+  border-color: #627a95;
+}
+.recovery-motion li.is-active {
+  background: #243d5d;
+}
+.work-heading {
+  background: #e2edf7;
+  --line: #9eb2c6;
+  --muted: #344c65;
+  --red: #a82d28;
+  color: #142234;
+}
+.project-shelf .work-index [aria-selected="true"] {
+  background: #cbdcf0;
+}
+.work-window,
+.project {
+  background: #111d30;
+}
+.about {
+  background: #f6f5f0;
+  color: #142234;
+  --line: #c2ccd4;
+  --muted: #35465a;
+  --red: #a82d28;
+}
+.about .statement .line + .line {
+  color: #35465a;
+}
+.photo {
+  background: #15243a;
+}
+.contact {
+  background: #e2edf7;
+  color: #142234;
+  --muted: #35465a;
+  --line: #a8bbce;
+}
+.contact .magnet {
+  background: #ad2f2a;
+  color: #fff;
+}
+@media (max-width: 760px) {
+  :root {
+    --nav-height: 59px;
+  }
+  .flight-world::after {
+    background: linear-gradient(
+      0deg,
+      #e2edf7 0%,
+      #e2edf7ad 38%,
+      transparent 75%
+    );
+  }
+  .featured-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .featured-intro h2 {
+    font-size: clamp(48px, 12vw, 78px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-chapter .flight-world {
+    background: #dbe7ef url("/flight-still.jpg") center / cover no-repeat;
+  }
+}

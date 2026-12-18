@@ -37,18 +37,18 @@ export function mountFlight(chapter, reduced) {
   const mobile = matchMedia("(pointer: coarse)").matches;
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.05 : 1.4));
   const scene = new Scene();
-  scene.fog = new FogExp2(0x120c0c, 0.032);
+  scene.fog = new FogExp2(0xdbe7ef, 0.022);
   const camera = new PerspectiveCamera(51, 1, 0.12, 105);
   const world = new Group();
   scene.add(world);
 
-  const clay = new Color(0xd55233),
-    hot = new Color(0xffb178);
+  const clay = new Color(0x2857ab),
+    hot = new Color(0x4597ef);
   const fibers = mobile ? 48 : 88;
   const segments = mobile ? 88 : 126;
   const positions = [],
     colors = [];
-  const palette = [0x9e3029, 0xff7650, 0xffad6f, 0x733f30, 0xefd2a3].map(
+  const palette = [0x3051a5, 0x416beb, 0x479ee5, 0x263975, 0x91c4ff].map(
     (c) => new Color(c),
   );
   function center(z) {
@@ -73,7 +73,7 @@ export function mountFlight(chapter, reduced) {
       );
       tape.push(point);
       const gain =
-        0.32 + 0.5 * Math.pow(0.5 + 0.5 * Math.sin(j * 0.18 + spoke), 3);
+        0.65 + 0.34 * Math.pow(0.5 + 0.5 * Math.sin(j * 0.18 + spoke), 3);
       vertices.push(color.r * gain, color.g * gain, color.b * gain);
       if ((j + i) % 17 === 0) {
         positions.push(point.x, point.y, point.z);
@@ -96,7 +96,7 @@ export function mountFlight(chapter, reduced) {
       const ribbon = new TubeGeometry(
         new CatmullRomCurve3(tape),
         segments,
-        i % 4 === 0 ? 0.038 : 0.021,
+        i % 4 === 0 ? 0.053 : 0.028,
         5,
         false,
       );

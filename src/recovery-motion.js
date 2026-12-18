@@ -38,7 +38,7 @@ export function mountRecoveryMotion(graphic, reduced) {
     const x = (position) => gutter + plotWidth * position;
     context.clearRect(0, 0, width, height);
     context.lineWidth = 1;
-    context.strokeStyle = "#3e302f";
+    context.strokeStyle = "#3c5575";
     context.beginPath();
     for (let i = 0; i < 5; i++) {
       const row = gutter + ((height - gutter * 2) * i) / 4;
@@ -63,7 +63,7 @@ export function mountRecoveryMotion(graphic, reduced) {
 
     const progress = marker.progress;
     trace(1);
-    context.strokeStyle = "#78554c";
+    context.strokeStyle = "#6889a8";
     context.stroke();
     trace(progress);
     context.lineTo(x(progress), height - gutter);
