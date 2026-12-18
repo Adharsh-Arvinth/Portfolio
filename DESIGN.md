@@ -1,7 +1,7 @@
 # Telemetry
 
-The portfolio uses warm paper, graphite and red. Barlow Condensed sets the name and section titles. The landing pairs the name and a single work link with an extruded 3D A. The model responds to pointer movement, touch drag and a keyboard-operable rotate button. A static monogram covers reduced motion and unavailable WebGL.
+The homepage opens with Adharsh’s name, India, and a direct link to his work. The main interaction is a small code-search walkthrough based on his public retrieval project. Three curated examples illustrate the connection from a natural-language question to a Python snippet. The UI labels them as examples. It does not contact a model or a search service.
 
-About alternates with a light project archive. The archive retains the MotionSites-inspired selectable covers, with swipe, arrows and keyboard access. Desktop case studies use Lenis and ScrollTrigger. Mobile keeps projects in document order. Photography retains its swipeable strip and desktop perspective sequence. The Offscreen link reaches Photography when the film feed is unconfigured.
+The visual system uses warm white on graphite with one burnt-red accent. Barlow Condensed sets names and titles, with monospace reserved for code and controls. Selection moves the query and result together. Reduced motion switches examples instantly. Mobile stacks the walkthrough below the introduction and keeps all three controls in one row.
 
-The design audit identified a long decorative opening before visitors could reach work, a second section competing for the same 3D focal point, ambiguous skills graphics and public placeholders for unpublished content. The new landing has no opening gate, the monogram is the only 3D feature on the first screen, and the Skills section lists the tools directly.
+Selected Work keeps its interactive covers, direct case-study links and mobile swipe support. Photography retains its native mobile strip and its desktop depth sequence. Contact keeps email first. Offscreen reaches Photography when the film feed is unconfigured.

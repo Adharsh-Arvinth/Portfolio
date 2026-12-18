@@ -191,34 +191,6 @@ h1 span:nth-child(2) {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--paper);
 }
-.sculpture {
-  position: absolute;
-  z-index: -2;
-  inset: 7% 4% 4% 29%;
-  pointer-events: none;
-}
-.sculpture canvas,
-.fallback {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.fallback {
-  background: repeating-radial-gradient(
-    ellipse at center,
-    transparent 0 12px,
-    #d02c25 13px,
-    transparent 14px 22px
-  );
-  mask-image: radial-gradient(ellipse, black 10%, transparent 68%);
-  opacity: 0.54;
-  transform: rotate(-25deg) scale(0.87);
-}
-.sculpture.ready .fallback {
-  opacity: 0;
-}
 .scroll {
   display: flex;
   gap: 8px;
@@ -578,9 +550,6 @@ footer {
   h1 span + span {
     margin-left: 0;
   }
-  .sculpture {
-    inset: 3% -28% 20% -18%;
-  }
   .about,
   .project,
   .skill-grid,
@@ -620,66 +589,13 @@ footer {
     scroll-behavior: auto !important;
   }
 }
-
-.fallback {
-  mask-image: none;
-  opacity: 0.84;
-  transform: perspective(900px) rotateY(var(--preview-angle, 0deg)) scale(1.13);
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.sculpture-tools {
-  position: absolute;
-  right: var(--pad);
-  bottom: 105px;
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  gap: 6px;
-  font: 12px/1.25 var(--mono);
-}
-.sculpture-rotate {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid #ff493c80;
-  background: var(--ink);
-}
-.sculpture-rotate span {
-  color: var(--red);
-}
-.sculpture-tools > span {
-  display: none;
-  color: var(--muted);
-}
-.sculpture-tools.can-drag .pointer-hint {
-  display: block;
-}
-@media (pointer: coarse) {
-  .sculpture-tools.can-drag .pointer-hint {
-    display: none;
-  }
-  .sculpture-tools.can-drag .drag-hint {
-    display: block;
-  }
-}
 .contact-email {
   align-self: center;
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
-  .fallback {
-    transform: perspective(900px) translateY(-4%)
-      rotateY(var(--preview-angle, 0deg)) scale(1.42);
-    opacity: 0.94;
-  }
   .hero-copy h1 {
     font-size: clamp(76px, 23vw, 153px);
-  }
-  .sculpture-tools {
-    top: 76px;
-    bottom: auto;
-  }
-  .hero .sculpture {
-    inset: 12% -10% 30%;
   }
   .project h3 {
     font-size: clamp(37px, 10vw, 61px);
@@ -793,19 +709,6 @@ header {
 .podium article + article {
   margin-top: 26px;
 }
-.sculpture-stage {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  aspect-ratio: 1.35;
-  touch-action: pan-y;
-  background: radial-gradient(ellipse at center, #2c1719, #110e11 72%);
-  border: 1px solid #422d30;
-}
-.sculpture-stage .sculpture {
-  inset: 0;
-  z-index: 0;
-}
 
 @media (max-width: 760px) {
   .hero {
@@ -832,103 +735,8 @@ header {
   .podium article + article {
     margin-top: 0;
   }
-  .sculpture-stage {
-    aspect-ratio: 1.2;
-  }
 }
 
-/* The landing is a single editorial composition with a tactile monogram. */
-body > header {
-  color: #191719;
-  border-color: #c9c2b8;
-}
-.hero {
-  min-height: min(740px, 100svh);
-  height: auto;
-  align-content: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
-  gap: clamp(20px, 5vw, 85px);
-  padding: 115px var(--pad) 62px;
-  background: #f0ede6;
-  color: #191719;
-}
-.hero-copy {
-  pointer-events: auto;
-  max-width: none;
-}
-.hero-copy .eyebrow {
-  color: #57504b;
-  margin-bottom: 18px;
-}
-.hero-copy .eyebrow span {
-  color: #a5281d;
-}
-.hero-copy h1 {
-  display: block;
-  font-size: clamp(65px, 11vw, 173px);
-  line-height: 0.81;
-}
-.hero-copy h1 span + span {
-  margin-top: 0.05em;
-}
-.hero-summary {
-  margin-top: 24px;
-  max-width: 37ch;
-  color: #4c4642;
-  font-size: clamp(16px, 1.5vw, 21px);
-}
-.hero-work {
-  display: inline-flex;
-  gap: 22px;
-  align-items: center;
-  background: #211d1c;
-  color: #fffaf3;
-  padding: 12px 17px;
-  min-height: 44px;
-  margin-top: 22px;
-  font-weight: 700;
-}
-.hero-work span {
-  color: #ff8d78;
-}
-.hero .sculpture-stage {
-  background: radial-gradient(ellipse at 55% 43%, #ebe0d2, #ddd4c6 75%);
-  border: 1px solid #c6bbae;
-  aspect-ratio: 1.06;
-}
-.hero .sculpture {
-  inset: 0;
-}
-.hero .fallback {
-  opacity: 1;
-  background: none;
-  display: grid;
-  place-items: center;
-  color: #b8251a;
-  font: 700 clamp(175px, 29vw, 430px) / 1 var(--display);
-  text-shadow:
-    0.024em 0.019em #721f13,
-    0.044em 0.033em #542017;
-  transform: perspective(900px) rotate(-7deg)
-    rotateY(var(--preview-angle, 0deg));
-}
-.hero .sculpture.ready .fallback {
-  opacity: 0;
-}
-.hero .sculpture-tools {
-  bottom: 12px;
-  right: 12px;
-  top: auto;
-  align-items: end;
-}
-.hero .sculpture-tools > span {
-  color: #4c4642;
-}
-.hero .sculpture-rotate {
-  background: #f0ede6;
-  color: #211d1c;
-  border-color: #a19485;
-}
 .about {
   background: #171516;
   color: #f4f0e8;
@@ -941,31 +749,4 @@ body > header {
 }
 .podium article + article {
   margin-top: 0;
-}
-@media (max-width: 760px) {
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding-block: 93px 28px;
-    gap: 25px;
-  }
-  .hero-copy h1 {
-    display: flex;
-    font-size: clamp(39px, 12vw, 85px);
-  }
-  .hero-copy h1 span + span {
-    margin-top: 0;
-  }
-  .hero-copy .eyebrow {
-    margin-bottom: 13px;
-  }
-  .hero-summary {
-    margin-top: 12px;
-  }
-  .hero-work {
-    margin-top: 16px;
-  }
-  .hero .sculpture-stage {
-    aspect-ratio: 1.38;
-  }
 }

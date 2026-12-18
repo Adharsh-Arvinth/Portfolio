@@ -34,9 +34,31 @@ export const CONFIG = {
     location: "India",
     aside:
       "I build machine learning tools for search, vision, and systems that adapt.",
-    rotate: "Rotate in 3D",
-    drag: "Drag to rotate",
-    pointer: "Move your cursor",
+    search: {
+      title: "From question to code",
+      note: "Illustrated search",
+      optionsLabel: "Choose a sample query",
+      examples: [
+        {
+          label: "Find duplicates",
+          query: "Which values appear more than once?",
+          name: "Count repeated values",
+          code: "from collections import Counter\n\ncounts = Counter(values)\nrepeated = [x for x in counts if counts[x] > 1]",
+        },
+        {
+          label: "Group records",
+          query: "Put records with the same category together.",
+          name: "Group by category",
+          code: "from collections import defaultdict\n\ngroups = defaultdict(list)\nfor record in records:\n    groups[record.category].append(record)",
+        },
+        {
+          label: "Keep the latest",
+          query: "Keep the newest record for each ID.",
+          name: "Deduplicate by timestamp",
+          code: "latest = {}\nfor row in sorted(rows, key=lambda r: r.timestamp):\n    latest[row.id] = row",
+        },
+      ],
+    },
   },
   about: {
     title: "About",

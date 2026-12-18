@@ -1,6 +1,7 @@
 import "./style.css";
 import "./photo-gallery.css";
 import "./project-shelf.css";
+import "./search-study.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -14,6 +15,31 @@ const all = (selector) => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 gsap.registerPlugin(ScrollTrigger);
 mountProjectShelf($(".project-shelf"), reduced);
+const search = $(".search-study");
+const searchButtons = [...search.querySelectorAll("[data-example]")];
+const searchResults = [...search.querySelectorAll(".search-result")];
+search.querySelector(".search-options").hidden = false;
+searchButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    searchButtons.forEach((each, i) => {
+      each.setAttribute("aria-pressed", i === index);
+      searchResults[i].hidden = i !== index;
+    });
+    if (!reduced.matches)
+      gsap.fromTo(
+        searchResults[index],
+        { y: 8, opacity: 0.45 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.4,
+          ease: "power3.out",
+          overwrite: true,
+        },
+      );
+  });
+});
 const effects = gsap.matchMedia();
 effects.add(
   "(min-width: 761px) and (min-height: 660px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
@@ -203,33 +229,6 @@ if (
     });
   }
 }
-const sculpture = $(".sculpture");
-const sculptureTools = $(".sculpture-tools");
-const rotateSculpture = $(".sculpture-rotate");
-let angle = 0;
-let rotateModel;
-sculptureTools.hidden = false;
-rotateSculpture.onclick = () => {
-  angle += 55;
-  sculpture.style.setProperty("--preview-angle", angle + "deg");
-  rotateModel?.();
-};
-const sculptureObserver = new IntersectionObserver(
-  ([entry]) => {
-    if (!entry.isIntersecting || reduced.matches) return;
-    sculptureObserver.disconnect();
-    import("./sculpture.js")
-      .then(({ mountSculpture }) => {
-        rotateModel = mountSculpture(sculpture, reduced);
-        if (!rotateModel) return;
-        sculptureTools.classList.add("can-drag");
-        rotateModel(0.65);
-      })
-      .catch(() => {});
-  },
-  { rootMargin: "120px" },
-);
-if (!reduced.matches) sculptureObserver.observe(sculpture);
 mountPhotoGallery($(".photo-gallery"), CONFIG.photography, reduced);
 const strip = $(".film-strip");
 all("[data-film]").forEach(
