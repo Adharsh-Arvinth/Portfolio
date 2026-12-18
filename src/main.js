@@ -4,7 +4,6 @@ import "./project-shelf.css";
 import "./featured-project.css";
 import "./recovery-motion.css";
 import "./flight-hero.css";
-import "./editorial-theme.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -31,7 +30,7 @@ effects.add(
   () => {
     const scroller = new Lenis({
       duration: 1.05,
-      anchors: { offset: -82 },
+      anchors: { offset: -12 },
       prevent: (node) => node.hasAttribute("data-lenis-prevent"),
     });
     const raf = (time) => scroller.raf(time * 1000);

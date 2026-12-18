@@ -41,14 +41,14 @@ function renderFeatured(work) {
   const project = work.projects.find((item) => item.demo === featured.demo);
   if (!project) return "";
   return `<article class="featured-project" aria-labelledby="featured-title">
-    <div class="featured-layout"><div class="featured-intro">
+    <div class="featured-intro">
       <p class="eyebrow">${escape(project.title)}</p>
       <h2 id="featured-title">${escape(featured.headline)}</h2>
       <p>${escape(featured.summary)}</p>
       <div class="featured-actions">${link(featured.cta, project.demo, "featured-live")}<a href="#project-archive">${escape(work.indexLabel)} <span aria-hidden="true">↓</span></a></div>
     </div>
-    <figure class="featured-image"><img src="${asset(featured.image)}" alt="${escape(featured.alt)}" width="1440" height="900" loading="lazy" decoding="async"></figure></div>
     ${renderRecoveryMotion(featured.motion)}
+    <figure class="featured-image"><img src="${asset(featured.image)}" alt="${escape(featured.alt)}" width="1440" height="900" loading="lazy" decoding="async"></figure>
   </article>`;
 }
 function renderProjectShelf(work) {
