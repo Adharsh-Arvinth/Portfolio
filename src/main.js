@@ -69,7 +69,7 @@ effects.add(
       scrollTrigger: {
         trigger: windowEl,
         start: "top top",
-        end: () => "+=" + distance(),
+        end: () => "+=" + windowEl.clientHeight * 0.78 * (slides.length - 1),
         pin: true,
         scrub: 0.55,
         invalidateOnRefresh: true,
@@ -215,9 +215,29 @@ if (
     });
   }
 }
-if (!reduced.matches && matchMedia("(min-width: 761px)").matches) {
+const sculpture = $(".sculpture");
+const sculptureTools = $(".sculpture-tools");
+const rotateSculpture = $(".sculpture-rotate");
+let angle = 0;
+let rotateModel;
+sculptureTools.hidden = false;
+rotateSculpture.onclick = () => {
+  angle += 55;
+  sculpture.style.setProperty("--preview-angle", angle + "deg");
+  rotateModel?.();
+};
+if (!reduced.matches) {
   import("./sculpture.js")
-    .then(({ mountSculpture }) => mountSculpture($(".sculpture"), reduced))
+    .then(({ mountSculpture }) => {
+      const rotate = mountSculpture(sculpture, reduced);
+      if (!rotate) return;
+      rotateModel = rotate;
+      sculptureTools.classList.add("can-drag");
+      if (!location.hash && window.scrollY < 25)
+        gsap.delayedCall(1.12, () => {
+          if (!reduced.matches && window.scrollY < 25) rotate(0.65);
+        });
+    })
     .catch(() => {});
 }
 mountPhotoGallery($(".photo-gallery"), CONFIG.photography, reduced);

@@ -150,6 +150,7 @@ nav a,
   height: 11px;
 }
 .hero {
+  touch-action: pan-y;
   position: relative;
   isolation: isolate;
   min-height: 760px;
@@ -311,9 +312,17 @@ h1 span:nth-child(2) {
   gap: 24px;
 }
 .statement {
-  font: 700 clamp(39px, 6vw, 90px) / 0.95 var(--display);
+  max-width: 23ch;
+  font: 700 clamp(35px, 5.5vw, 75px) / 1 var(--display);
   letter-spacing: -0.022em;
   margin-bottom: 26px;
+}
+.statement .line + .line {
+  margin-top: 13px;
+  color: #ccc6be;
+}
+.about .muted {
+  max-width: 58ch;
 }
 .stats {
   display: grid;
@@ -347,7 +356,7 @@ dt {
   min-height: 525px;
   min-height: max(525px, 80svh);
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
   gap: 5vw;
   padding: 32px var(--pad) 64px;
@@ -357,6 +366,23 @@ dt {
 .podium h3 {
   font-size: clamp(43px, 6vw, 100px);
   margin: 14px 0 22px;
+}
+.project h3 {
+  font-size: clamp(40px, 5.6vw, 84px);
+}
+.data-art--drift {
+  background-color: #21171c;
+}
+.data-art--drift i {
+  border-radius: 100px;
+  transform: skewY(-14deg) scaleY(0.75);
+}
+.data-art--fusion {
+  background-color: #221817;
+  gap: 3px;
+}
+.data-art--fusion i {
+  transform: skewY(20deg) scaleY(0.55);
 }
 .project p,
 .podium p {
@@ -682,7 +708,46 @@ footer {
   background: url("/sculpture.png") center / contain no-repeat;
   mask-image: none;
   opacity: 0.84;
-  transform: scale(1.13);
+  transform: perspective(900px) rotateY(var(--preview-angle, 0deg)) scale(1.13);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sculpture-tools {
+  position: absolute;
+  right: var(--pad);
+  bottom: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 6px;
+  font: 12px/1.25 var(--mono);
+}
+.sculpture-rotate {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ff493c80;
+  background: var(--ink);
+}
+.sculpture-rotate span {
+  color: var(--red);
+}
+.sculpture-tools > span {
+  display: none;
+  color: var(--muted);
+}
+.sculpture-tools.can-drag .pointer-hint {
+  display: block;
+}
+@media (pointer: coarse) {
+  .sculpture-tools.can-drag .pointer-hint {
+    display: none;
+  }
+  .sculpture-tools.can-drag .drag-hint {
+    display: block;
+  }
+}
+.contact-email {
+  align-self: center;
+  overflow-wrap: anywhere;
 }
 .hero-grid::after {
   content: "";
@@ -699,11 +764,22 @@ footer {
 }
 @media (max-width: 760px) {
   .fallback {
-    transform: translateY(-4%) scale(1.42);
+    transform: perspective(900px) translateY(-4%)
+      rotateY(var(--preview-angle, 0deg)) scale(1.42);
     opacity: 0.94;
   }
   .hero-copy h1 {
     font-size: clamp(76px, 23vw, 153px);
+  }
+  .sculpture-tools {
+    top: 76px;
+    bottom: auto;
+  }
+  .hero .sculpture {
+    inset: 12% -10% 30%;
+  }
+  .project h3 {
+    font-size: clamp(37px, 10vw, 61px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

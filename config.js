@@ -33,15 +33,18 @@ export const CONFIG = {
     role: "Data science / ML research",
     location: "VIT Vellore, India",
     aside: "Machine learning, from signal to system.",
+    rotate: "Rotate in 3D",
+    drag: "Drag the rings",
+    pointer: "Move your cursor",
   },
   about: {
     title: "About",
     lines: [
-      "I study data science at VIT Vellore.",
-      "I build systems that learn from noisy signals",
-      "and retrieve useful answers from messy data.",
+      "Hi, I’m Adharsh. I have a soft spot for messy data.",
+      "Give me a noisy signal or a stubborn search query and I’ll probably lose track of time.",
     ],
-    detail: "MTech Integrated CSE (Data Science) · VIT Vellore",
+    detail:
+      "I study MTech Integrated CSE (Data Science) at VIT Vellore. Offscreen, I’m usually watching a film or looking for a reason to take my camera out.",
     stats: [
       { value: 2, suffix: "", label: "Published patents" },
       { value: 25.59, suffix: "%", label: "NDCG@10 · MTEB AppsRetrieval" },
@@ -88,6 +91,29 @@ export const CONFIG = {
         demo: "https://adharsh-arvinth.github.io/Qcalculator/",
         image: "calculator.webp.jpg",
         alt: "Screenshot of Qcalculator",
+      },
+      {
+        title: "DriftGate",
+        type: "Distributed machine learning",
+        description:
+          "An exploration of federated learning when the data changes over time. The project asks how distributed models can adapt while exchanging less data.",
+        tags: ["Federated learning", "Concept drift"],
+        metricLabel: "Learning across changing data",
+        source: git + "/driftgate",
+        art: "drift",
+        alt: "Abstract bar illustration for DriftGate",
+      },
+      {
+        title: "Fusion Accident Predictor",
+        type: "Computer vision",
+        description:
+          "A road-risk research prototype that brings together signals from the driver, vehicle and route.",
+        tags: ["OpenCV", "MediaPipe", "Multimodal ML"],
+        metricLabel: "Driver, vehicle and route signals",
+        source: git + "/Fusion-based-Accident-Predictor-",
+        demo: "https://fusion-based-accident-predictor.streamlit.app/",
+        art: "fusion",
+        alt: "Abstract waveform illustration for the road-risk project",
       },
     ],
   },
@@ -165,11 +191,11 @@ export const CONFIG = {
   },
   PHOTOGRAPHY_URL: "",
   contact: {
-    title: "Let’s talk.",
+    title: "Let’s talk",
     detail:
-      "Open to conversations about data science, research and engineering.",
-    cta: "Connect on GitHub",
-    email: "",
+      "Have a project, a research idea, or a film I should watch? Drop me a line.",
+    cta: "Email me",
+    email: "adharsharvinth2108@gmail.com",
     resume: "",
     socials: [{ label: "GitHub", url: git }],
   },
