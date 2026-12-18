@@ -23,6 +23,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
   overflow: hidden;
   background: radial-gradient(
     ellipse at 72% 39%,
@@ -52,6 +53,11 @@
 .flight-hero .hero-copy {
   width: max-content;
   max-width: 100%;
+  pointer-events: auto;
+}
+.flight-hero .eyebrow {
+  color: #d6c9bf;
+  margin-bottom: 19px;
 }
 .flight-hero .hero-copy h1 {
   display: flex;
@@ -64,9 +70,19 @@
 .flight-hero .hero-summary {
   max-width: 42ch;
   margin-top: 13px;
+  color: #d4c8bf;
+  font-size: clamp(16px, 1.5vw, 21px);
 }
 .flight-hero .hero-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+  padding: 10px 16px;
   margin-top: 17px;
+  background: #f0ebe1;
+  color: #181516;
+  font-weight: 700;
 }
 @media (max-width: 760px) {
   .flight-chapter.flight-active {
