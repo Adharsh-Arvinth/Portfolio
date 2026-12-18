@@ -2,6 +2,7 @@ import "./style.css";
 import "./photo-gallery.css";
 import "./project-shelf.css";
 import "./search-study.css";
+import "./flight-hero.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -14,6 +15,11 @@ const $ = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 gsap.registerPlugin(ScrollTrigger);
+if (!reduced.matches) {
+  import("./flight-world.js")
+    .then(({ mountFlight }) => mountFlight($(".flight-chapter"), reduced))
+    .catch(() => {});
+}
 mountProjectShelf($(".project-shelf"), reduced);
 const search = $(".search-study");
 const searchButtons = [...search.querySelectorAll("[data-example]")];

@@ -32,6 +32,7 @@ export const CONFIG = {
   hero: {
     role: "Data science / ML research",
     location: "India",
+    flightHint: "Scroll to fly through",
     aside:
       "I build machine learning tools for search, vision, and systems that adapt.",
     search: {

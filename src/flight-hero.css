@@ -1,0 +1,138 @@
+.flight-chapter {
+  background: #110c0d;
+}
+.flight-chapter.flight-active {
+  min-height: 211svh;
+}
+.hero.flight-hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  align-items: end;
+  overflow: clip;
+  padding: 100px var(--pad) clamp(46px, 7vh, 80px);
+  background: #110c0d;
+}
+.flight-active .flight-hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.flight-world {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 72% 39%,
+    #50261d,
+    #1c1111 48%,
+    #100c0d 78%
+  );
+}
+.flight-world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.flight-chapter:not(.flight-active) .flight-world,
+.flight-world:has(canvas[style*="visibility: hidden"]) {
+  background: #110c0d url("/flight-still.jpg") center / cover no-repeat;
+}
+.flight-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #100b0def 0%, #100b0d75 25%, transparent 58%),
+    linear-gradient(90deg, #100b0db8, transparent 65%);
+}
+.flight-hero .hero-copy {
+  width: max-content;
+  max-width: 100%;
+}
+.flight-hero .hero-copy h1 {
+  display: flex;
+  gap: 0.16em;
+  font-size: clamp(65px, 11.5vw, 184px);
+}
+.flight-hero .hero-copy h1 span + span {
+  margin-top: 0;
+}
+.flight-hero .hero-summary {
+  max-width: 42ch;
+  margin-top: 13px;
+}
+.flight-hero .hero-work {
+  margin-top: 17px;
+}
+.hero-experiment {
+  padding-block: clamp(30px, 6vw, 80px);
+  background: #171516;
+}
+.hero-experiment .search-study {
+  max-width: 840px;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .flight-chapter.flight-active {
+    min-height: 169svh;
+  }
+  .hero.flight-hero {
+    padding-bottom: 45px;
+  }
+  .flight-hero .hero-copy h1 {
+    display: block;
+    font-size: clamp(62px, 19.5vw, 125px);
+  }
+  .flight-world::after {
+    background: linear-gradient(
+      0deg,
+      #100b0d 0%,
+      #100b0d9e 37%,
+      transparent 72%
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-chapter.flight-active {
+    min-height: 0;
+  }
+  .flight-active .flight-hero {
+    position: relative;
+  }
+  .flight-world canvas {
+    visibility: hidden;
+  }
+}
+
+.flight-hint {
+  display: none;
+}
+.flight-active .flight-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 16px;
+  color: #e2c8b7;
+  font: 12px/1.3 var(--mono);
+}
+.flight-hint span {
+  color: #ff9974;
+}
+@media (max-width: 760px) {
+  .flight-active .flight-hint {
+    display: flex;
+    margin: 12px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-chapter .flight-world {
+    background: #110c0d url("/flight-still.jpg") center / cover no-repeat;
+  }
+  .flight-active .flight-hint {
+    display: none;
+  }
+}
