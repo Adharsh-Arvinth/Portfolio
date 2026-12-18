@@ -142,17 +142,50 @@ function animateNumber(element) {
     },
   });
 }
+effects.add(
+  {
+    motion: "(prefers-reduced-motion: no-preference) and (min-height: 600px)",
+    phone: "(max-width: 760px)",
+  },
+  ({ conditions }) => {
+    if (!conditions.motion) return;
+    const mobile = conditions.phone;
+    const runway = $(".hero-runway");
+    runway.classList.add("hero-runway--active");
+    const camera = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: runway,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: mobile ? true : 0.2,
+      },
+    });
+    camera
+      .to(
+        ".hero-distance",
+        {
+          scale: mobile ? 1.17 : 1.22,
+          xPercent: mobile ? -1 : -3,
+          yPercent: -2,
+        },
+        0,
+      )
+      .to(
+        ".hero-foreground",
+        {
+          scale: mobile ? 1.29 : 1.4,
+          xPercent: mobile ? -2 : -5,
+          yPercent: 3,
+          rotation: mobile ? 0.5 : 1.2,
+        },
+        0,
+      )
+      .to(".hero-copy", { y: -22, opacity: 0.76, duration: 0.3 }, 0.2);
+    return () => runway.classList.remove("hero-runway--active");
+  },
+);
 effects.add("(prefers-reduced-motion: no-preference)", () => {
-  gsap.to(".hero-media img", {
-    yPercent: 15,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    },
-  });
   gsap.from(".statement .line>span", {
     yPercent: 100,
     stagger: 0.09,
