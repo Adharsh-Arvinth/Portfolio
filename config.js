@@ -56,6 +56,9 @@ export const CONFIG = {
   work: {
     title: "Selected work",
     indexLabel: "Browse projects",
+    openProject: "View project",
+    previousProject: "Previous project preview",
+    nextProject: "Next project preview",
     projects: [
       {
         title: "Agentic Code Intelligence",

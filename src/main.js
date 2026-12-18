@@ -1,16 +1,19 @@
 import "./style.css";
 import "./photo-gallery.css";
+import "./project-shelf.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CONFIG } from "../config.js";
 import { mountPhotoGallery } from "./photo-gallery.js";
+import { mountProjectShelf } from "./project-shelf.js";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 gsap.registerPlugin(ScrollTrigger);
+mountProjectShelf($(".project-shelf"), reduced);
 if (!reduced.matches) {
   const start = $(".start");
   if (

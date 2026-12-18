@@ -1,0 +1,114 @@
+.project-shelf {
+  margin-top: clamp(28px, 4vw, 58px);
+}
+
+.project-shelf.shelf-ready {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(20px, 5vw, 82px);
+}
+
+.project-shelf .work-index {
+  margin: 0;
+}
+.project-shelf .work-index a {
+  padding-inline: 9px;
+}
+.project-shelf .work-index [aria-selected="true"] {
+  background: #e4dfd5;
+}
+.project-shelf .work-index [aria-selected="true"] span {
+  color: var(--red);
+}
+.project-shelf .work-index [aria-selected="true"] span:last-child {
+  transform: rotate(-45deg);
+}
+.shelf-preview {
+  min-width: 0;
+}
+.shelf-stage {
+  touch-action: pan-y;
+}
+.shelf-panel {
+  transform: perspective(1100px) rotateX(var(--shelf-tilt-x, 0deg))
+    rotateY(var(--shelf-tilt-y, 0deg));
+  transition: transform 0.24s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-panel {
+    transform: none;
+  }
+}
+.shelf-cover {
+  background: #181517;
+  color: #f4f0e8;
+  border: 1px solid #332b2b;
+  border-left: 6px solid #b82223;
+  transform-origin: left center;
+}
+.shelf-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.shelf-cover figcaption {
+  padding: 10px 13px;
+}
+.shelf-open {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 15px;
+  padding: 0 13px;
+  font: 700 13px/1.2 var(--mono);
+  color: #f4f0e8;
+  background: #191719;
+  position: relative;
+  margin-top: 12px;
+}
+.shelf-open:hover {
+  background: #b82223;
+}
+.shelf-controls {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 10px;
+  margin-top: -44px;
+  font: 13px/1.2 var(--mono);
+}
+.shelf-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.shelf-controls button:not([aria-disabled="true"]):hover {
+  border-color: var(--red);
+}
+.shelf-controls button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .project-shelf.shelf-ready {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shelf-preview {
+    grid-row: 1;
+  }
+  .project-shelf .work-index a {
+    min-height: 49px;
+  }
+}
+
+@media (max-width: 365px) {
+  .shelf-controls {
+    margin-top: 8px;
+    justify-content: start;
+  }
+}
