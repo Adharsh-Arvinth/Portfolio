@@ -9,3 +9,5 @@ Selected Work keeps its interactive covers, direct case-study links and mobile s
 The first viewport is now a Three.js flight through a spatial field of copper-colored fibers. A single perspective camera advances and banks with scroll progress. Phone layouts use a shorter journey, fewer fibers and a lower pixel ratio. A still rendered from the same scene loads as a fallback. The featured project follows the opening.
 
 The featured project uses a replayable Canvas motion graphic to illustrate fault detection, repair and recovery. It plays once on entry, settles when it leaves the viewport, and shows the completed trace for reduced motion. The hero name uses a short masked reveal and remains selectable HTML.
+
+The graphite, copper and racing-red palette carries across the chapter navigation and 3D opening. The lab screenshot and introduction share a spread on desktop and stack on phones. The recovery trace follows as its own chapter. The desktop work stage pins below the fixed navigation. Phones use native scrolling, brief entrance motion and a shorter, lower-resolution 3D flight. Reduced-motion mode keeps the still image and static chapter layout.

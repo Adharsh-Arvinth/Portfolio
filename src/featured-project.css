@@ -76,3 +76,37 @@
     padding-inline: 12px;
   }
 }
+
+.featured-layout {
+  max-width: 1350px;
+  margin-inline: auto;
+}
+.featured-project > .recovery-motion {
+  margin: clamp(30px, 6vw, 88px) auto 0;
+}
+@media (min-width: 900px) {
+  .featured-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(32px, 5vw, 76px);
+    align-items: center;
+  }
+  .featured-intro {
+    margin: 0;
+    text-align: left;
+  }
+  .featured-intro h2 {
+    font-size: clamp(56px, 7vw, 108px);
+    text-wrap: pretty;
+  }
+  .featured-intro > p:not(.eyebrow) {
+    margin-inline: 0;
+  }
+  .featured-actions {
+    justify-content: start;
+    gap: 7px;
+  }
+  .featured-image {
+    width: 100%;
+  }
+}

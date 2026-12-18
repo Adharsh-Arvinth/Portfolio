@@ -750,3 +750,35 @@ header {
 .podium article + article {
   margin-top: 0;
 }
+
+:root {
+  --chapter-nav-height: 64px;
+}
+body > header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--chapter-nav-height);
+  padding-inline: var(--pad);
+  background: #151314;
+  border-color: #443b3b;
+  z-index: 12;
+}
+[id] {
+  scroll-margin-top: calc(var(--chapter-nav-height) + 12px);
+}
+.pinned .work-window {
+  height: calc(100svh - var(--chapter-nav-height));
+}
+@media (min-width: 761px) {
+  body > header nav {
+    gap: clamp(12px, 3vw, 44px);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --chapter-nav-height: 58px;
+  }
+  body > header nav {
+    gap: clamp(7px, 2.5vw, 15px);
+  }
+}

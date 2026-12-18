@@ -22,20 +22,20 @@ import {
 export function mountFlight(chapter, reduced) {
   if (reduced.matches) return;
   const stage = chapter.querySelector(".flight-world");
+  const mobile = matchMedia("(pointer: coarse), (max-width: 760px)").matches;
   let renderer;
   try {
     renderer = new WebGLRenderer({
       canvas: stage.querySelector("canvas"),
       alpha: true,
-      antialias: true,
+      antialias: !mobile,
       powerPreference: "low-power",
     });
   } catch {
     return;
   }
 
-  const mobile = matchMedia("(pointer: coarse)").matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.05 : 1.4));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 1.4));
   const scene = new Scene();
   scene.fog = new FogExp2(0x120c0c, 0.032);
   const camera = new PerspectiveCamera(51, 1, 0.12, 105);
@@ -44,7 +44,7 @@ export function mountFlight(chapter, reduced) {
 
   const clay = new Color(0xd55233),
     hot = new Color(0xffb178);
-  const fibers = mobile ? 48 : 88;
+  const fibers = mobile ? 40 : 88;
   const segments = mobile ? 88 : 126;
   const positions = [],
     colors = [];
@@ -92,7 +92,7 @@ export function mountFlight(chapter, reduced) {
         }),
       ),
     );
-    if (i % 6 === 0) {
+    if (i % (mobile ? 8 : 6) === 0) {
       const ribbon = new TubeGeometry(
         new CatmullRomCurve3(tape),
         segments,
@@ -128,7 +128,7 @@ export function mountFlight(chapter, reduced) {
     ),
   );
 
-  for (let index = 0; index < 12; index++) {
+  for (let index = 0; index < (mobile ? 8 : 12); index++) {
     const z = -1 - index * 6;
     const ring = [];
     for (let step = 0; step <= 72; step++) {
@@ -158,15 +158,13 @@ export function mountFlight(chapter, reduced) {
     visible = true,
     pointerX = 0,
     pointerY = 0;
+  let start = 0;
+  let travel = 1;
   const aim = new Vector3();
   function draw() {
     frame = 0;
-    if (!visible) return;
-    const bounds = chapter.getBoundingClientRect();
-    const travel = Math.max(1, chapter.offsetHeight - stage.offsetHeight);
-    const progress = reduced.matches
-      ? 0
-      : MathUtils.clamp(-bounds.top / travel, 0, 1);
+    if (!visible || reduced.matches) return;
+    const progress = MathUtils.smoothstep((window.scrollY - start) / travel, 0, 1);
     const z = 15 - progress * 55;
     const orbit = (1 - Math.min(1, progress * 1.6)) * (mobile ? 3.6 : 5.8);
     camera.position.set(
@@ -188,12 +186,16 @@ export function mountFlight(chapter, reduced) {
   }
   function resize() {
     if (!stage.clientWidth || !stage.clientHeight) return;
+    start = chapter.getBoundingClientRect().top + window.scrollY;
+    travel = Math.max(1, chapter.offsetHeight - stage.offsetHeight);
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     camera.aspect = stage.clientWidth / stage.clientHeight;
     camera.updateProjectionMatrix();
     request();
   }
-  new ResizeObserver(resize).observe(stage);
+  const sizeObserver = new ResizeObserver(resize);
+  sizeObserver.observe(stage);
+  sizeObserver.observe(chapter);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) request();

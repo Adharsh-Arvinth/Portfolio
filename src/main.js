@@ -30,7 +30,7 @@ effects.add(
   () => {
     const scroller = new Lenis({
       duration: 1.05,
-      anchors: { offset: -12 },
+      anchors: true,
       prevent: (node) => node.hasAttribute("data-lenis-prevent"),
     });
     const raf = (time) => scroller.raf(time * 1000);
@@ -54,7 +54,7 @@ effects.add(
       ease: "none",
       scrollTrigger: {
         trigger: windowEl,
-        start: "top top",
+        start: () => "top " + document.querySelector("body > header").offsetHeight + "px",
         end: () => "+=" + windowEl.clientHeight * 0.78 * (slides.length - 1),
         pin: true,
         scrub: 0.55,
@@ -135,21 +135,24 @@ effects.add("(prefers-reduced-motion: no-preference)", () => {
       clearProps: "transform",
     });
   }
-  gsap.fromTo(
-    ".featured-image img",
-    { scale: 1.11, yPercent: -3 },
-    {
+  const desktop = matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+  if (desktop) {
+    gsap.fromTo(".featured-image img", { scale: 1.14, yPercent: -4 }, {
       scale: 1,
       yPercent: 0,
       ease: "none",
-      scrollTrigger: {
-        trigger: ".featured-image",
-        start: "top 95%",
-        end: "center 52%",
-        scrub: true,
-      },
-    },
-  );
+      scrollTrigger: { trigger: ".featured-layout", start: "top 90%", end: "center 52%", scrub: 0.45 },
+    });
+  }
+  for (const element of all(".featured-image, .work-heading h2, .photo h2")) {
+    gsap.from(element, {
+      y: desktop ? 34 : 16,
+      duration: desktop ? 0.85 : 0.48,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: { trigger: element, start: "top 93%", once: true },
+    });
+  }
   gsap.from(".statement .line>span", {
     yPercent: 100,
     stagger: 0.09,
@@ -157,14 +160,6 @@ effects.add("(prefers-reduced-motion: no-preference)", () => {
     duration: 0.7,
     scrollTrigger: { trigger: ".statement", start: "top 87%", once: true },
   });
-  gsap.utils.toArray(".project figure").forEach((figure) =>
-    gsap.from(figure, {
-      clipPath: "inset(8% 0 0 0)",
-      duration: 0.75,
-      ease: "power3.out",
-      scrollTrigger: { trigger: figure, start: "top 94%", once: true },
-    }),
-  );
   const reveal = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
