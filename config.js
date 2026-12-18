@@ -25,7 +25,6 @@ export const CONFIG = {
     previous: "Previous films",
     filmProfile: "Letterboxd profile",
     photoLink: "Open photo gallery",
-    shutter: "Release shutter",
     top: "Back to top",
     tmdb: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
     sort: "Scroll or swipe to browse",
@@ -138,10 +137,31 @@ export const CONFIG = {
   LETTERBOXD_USERNAME: "",
   photography: {
     title: "Photography",
-    subtitle: "A frame at a time.",
-    placeholder: "Gallery coming soon.",
-    captured: "Shutter released.",
-    frames: [],
+    subtitle: "Scroll through the frames or swipe on your phone.",
+    sampleNote: "AI-generated sample images",
+    previous: "Previous photo",
+    next: "Next photo",
+    frameLabel: "Frame",
+    frames: [
+      {
+        title: "Switchback",
+        image: "gallery-switchback.jpg",
+        alt: "An alpine road winding through dark mountain slopes",
+        sample: true,
+      },
+      {
+        title: "Underpass",
+        image: "gallery-underpass.jpg",
+        alt: "Concrete columns receding into a dim underpass",
+        sample: true,
+      },
+      {
+        title: "Ridgeline",
+        image: "gallery-ridgeline.jpg",
+        alt: "Layers of mountain ridges in blue-hour mist",
+        sample: true,
+      },
+    ],
   },
   PHOTOGRAPHY_URL: "",
   contact: {

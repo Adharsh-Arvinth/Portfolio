@@ -1,9 +1,11 @@
 import "./style.css";
+import "./photo-gallery.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CONFIG } from "../config.js";
+import { mountPhotoGallery } from "./photo-gallery.js";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
@@ -131,16 +133,14 @@ effects.add("(prefers-reduced-motion: no-preference)", () => {
     duration: 0.7,
     scrollTrigger: { trigger: ".statement", start: "top 87%", once: true },
   });
-  gsap.utils
-    .toArray(".project figure")
-    .forEach((figure) =>
-      gsap.from(figure, {
-        clipPath: "inset(8% 0 0 0)",
-        duration: 0.75,
-        ease: "power3.out",
-        scrollTrigger: { trigger: figure, start: "top 94%", once: true },
-      }),
-    );
+  gsap.utils.toArray(".project figure").forEach((figure) =>
+    gsap.from(figure, {
+      clipPath: "inset(8% 0 0 0)",
+      duration: 0.75,
+      ease: "power3.out",
+      scrollTrigger: { trigger: figure, start: "top 94%", once: true },
+    }),
+  );
   const reveal = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -220,24 +220,7 @@ if (!reduced.matches && matchMedia("(min-width: 761px)").matches) {
     .then(({ mountSculpture }) => mountSculpture($(".sculpture"), reduced))
     .catch(() => {});
 }
-const aperture = $(".aperture");
-let shot = 0;
-$(".shutter").addEventListener("click", () => {
-  const frames = all(".finder img");
-  shot++;
-  if (frames.length)
-    frames.forEach((f, index) => {
-      f.hidden = index !== (shot - 1) % frames.length;
-    });
-  aperture.style.setProperty("--turn", shot * 60 + "deg");
-  if (!reduced.matches)
-    gsap.fromTo(
-      ".finder",
-      { opacity: 0.38 },
-      { opacity: 1, duration: 0.46, overwrite: true },
-    );
-  $(".frame-status").textContent = CONFIG.photography.captured;
-});
+mountPhotoGallery($(".photo-gallery"), CONFIG.photography, reduced);
 const strip = $(".film-strip");
 all("[data-film]").forEach(
   (button) =>

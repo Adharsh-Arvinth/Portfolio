@@ -1,0 +1,90 @@
+.photo-gallery {
+  margin-block: 24px 18px;
+  position: relative;
+  min-width: 0;
+}
+
+.photo-rail {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--red) var(--line);
+}
+
+.photo-frame {
+  flex: 0 0 86%;
+  min-width: 0;
+  scroll-snap-align: start;
+  background: #191719;
+}
+
+.photo-frame:last-child {
+  margin-inline-end: 14%;
+}
+.photo-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-frame figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding: 11px 14px;
+}
+
+.photo-frame small {
+  color: var(--muted);
+}
+.photo-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding-top: 12px;
+  font: 13px/1.35 var(--mono);
+}
+
+.photo-controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.photo-controls button:not([aria-disabled="true"]):hover {
+  border-color: var(--red);
+}
+.photo-controls button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+.photo-controls output {
+  min-width: 12ch;
+  text-align: center;
+}
+
+.photo-gallery--depth .photo-rail {
+  display: grid;
+  position: relative;
+  place-items: center;
+  overflow: clip;
+  perspective: 1000px;
+  height: min(63svh, 640px);
+}
+
+.photo-gallery--depth .photo-frame {
+  grid-area: 1 / 1;
+  width: min(61%, 760px, 83svh);
+  margin: 0;
+  backface-visibility: hidden;
+  outline: 1px solid var(--line);
+}

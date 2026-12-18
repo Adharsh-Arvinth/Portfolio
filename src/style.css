@@ -571,63 +571,6 @@ figcaption strong {
   display: block;
   margin-top: 12px;
 }
-.finder {
-  margin: 30px 0 18px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 2.2;
-  overflow: hidden;
-  border: 1px solid #503331;
-  background: radial-gradient(ellipse at center, #53221d, #170f10 64%);
-}
-.aperture {
-  width: 38%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 15deg,
-    #100e10 0deg 52deg,
-    #922a23 60deg
-  );
-  mask-image: radial-gradient(
-    transparent 0 16%,
-    black 18% 62%,
-    transparent 63%
-  );
-  transform: rotate(var(--turn, 0deg)) scale(var(--iris, 1));
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.finder img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.shutter {
-  z-index: 1;
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 1px solid var(--paper);
-  border-radius: 50%;
-  background: #141113;
-}
-.shutter i {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--red);
-}
-.frame-status {
-  position: absolute;
-  bottom: 12px;
-  left: 13px;
-  background: var(--ink);
-}
 .contact .magnet {
   display: inline-flex;
   align-items: center;
@@ -639,7 +582,10 @@ figcaption strong {
   padding: 20px 25px;
   margin: 28px 0 16px;
   min-height: 60px;
-  transform: translate(calc(var(--magnetic-x, 0) * 1px), calc(var(--magnetic-y, 0) * 1px));
+  transform: translate(
+    calc(var(--magnetic-x, 0) * 1px),
+    calc(var(--magnetic-y, 0) * 1px)
+  );
 }
 .contact p {
   margin-top: 24px;
@@ -709,9 +655,6 @@ footer {
   }
   .podium article + article {
     margin-top: 0;
-  }
-  .finder {
-    aspect-ratio: 1.5;
   }
   .film-status {
     min-width: 72vw;

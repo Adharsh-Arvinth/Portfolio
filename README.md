@@ -11,7 +11,7 @@ Site copy, biography, project cards, public research, links, and labels live in 
 Supply the following to finish the personal integrations:
 
 - Public Letterboxd username for `LETTERBOXD_USERNAME`. Add the TMDB API read access token to Vercel under `TMDB_READ_ACCESS_TOKEN` for posters. Keep it out of Git and client code.
-- Gallery URL for `PHOTOGRAPHY_URL` when ready. Optional JPG or WebP photographs and alt text can be added to `public/` and `photography.frames`.
+- Gallery URL for `PHOTOGRAPHY_URL` when ready. Replace the AI-generated samples in `photography.frames` with your own images from `public/`, set each title and alt text, and omit `sample` for your own work.
 - Public résumé PDF in `public/` and its filename in `contact.resume`. A public email and additional social URLs are optional. The default CTA opens GitHub.
 - Official publication numbers and public URLs for the two patents if you want them linked. Keep any unpublished and patent-pending material out of the site.
 - Final public domain for `siteUrl`. An optional custom social image can replace `ogImage`.
