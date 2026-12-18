@@ -19,7 +19,7 @@ export const CONFIG = {
     github: "GitHub",
     source: "Source",
     live: "Live demo",
-    resume: "Download résumé",
+    resume: "View résumé",
     slide: "Project",
     next: "Next films",
     previous: "Previous films",
