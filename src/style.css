@@ -787,3 +787,216 @@ footer {
     transform: none !important;
   }
 }
+
+/* Full-bleed opening, paper archive and an independent 3D study. */
+.hero {
+  min-height: min(740px, 100svh);
+  height: 100svh;
+  align-content: end;
+  padding-block: 100px 135px;
+}
+.hero-media,
+.hero-media::after,
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-media {
+  overflow: clip;
+  z-index: -1;
+}
+.hero-media img {
+  object-fit: cover;
+  object-position: center 57%;
+}
+.hero-media::after {
+  content: "";
+  background:
+    linear-gradient(0deg, #090909 0%, #09090942 46%, transparent 64%),
+    linear-gradient(90deg, #0a0a0a8f, transparent 78%);
+}
+.hero-copy {
+  padding-top: 0;
+}
+.hero-copy .eyebrow {
+  color: #f4f0e8;
+  margin-bottom: 12px;
+}
+.hero-copy h1 {
+  display: flex;
+  gap: 0.18em;
+  font-size: clamp(77px, 12vw, 205px);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+.hero-copy h1 span + span {
+  margin: 0;
+  color: inherit;
+  -webkit-text-stroke: 0;
+}
+header {
+  border-color: #ffffff50;
+}
+.hero-foot {
+  color: #e0dbd4;
+  border-color: #ffffff42;
+}
+.hero-foot .scroll span {
+  border-color: #ffffff68;
+  color: #fff;
+}
+
+.about,
+.work-heading,
+.research {
+  --ink: #f0ede6;
+  --line: #c6c1b7;
+  --muted: #53514d;
+  --red: #b82223;
+  background: var(--ink);
+  color: #171617;
+}
+.about {
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+}
+.about .statement {
+  max-width: 25ch;
+}
+.about .statement .line + .line {
+  margin-top: 16px;
+  color: #45423e;
+  font-size: 0.69em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.work-heading {
+  padding-top: clamp(60px, 8vw, 115px);
+  padding-bottom: clamp(38px, 6vw, 86px);
+}
+.work-index {
+  display: grid;
+  margin-top: clamp(28px, 4vw, 58px);
+  gap: 0;
+}
+.work-index a {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 9px 12px 0;
+  border-top: 1px solid var(--line);
+  font: 700 clamp(23px, 3vw, 36px) / 1.06 var(--display);
+}
+.work-index a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.work-index a span {
+  font: 13px/1 var(--mono);
+  color: var(--muted);
+}
+.work-index a:hover span:last-child,
+.work-index a:focus-visible span:last-child {
+  color: var(--red);
+}
+.work-window,
+.project {
+  background: #131214;
+}
+.project figure {
+  border-color: #403b3d;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.podium article {
+  background: #e6e1d8;
+}
+.podium article + article {
+  margin-top: 26px;
+}
+.signal-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 80px);
+  padding-block: clamp(58px, 8vw, 115px);
+  background: #171316;
+}
+.signal-copy h2 {
+  font-size: clamp(57px, 8vw, 127px);
+}
+.signal-copy p {
+  margin-top: 20px;
+  max-width: 33ch;
+  color: var(--muted);
+}
+.sculpture-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  aspect-ratio: 1.35;
+  touch-action: pan-y;
+  background: radial-gradient(ellipse at center, #2c1719, #110e11 72%);
+  border: 1px solid #422d30;
+}
+.sculpture-stage .sculpture {
+  inset: 0;
+  z-index: 0;
+}
+.signal-lab .sculpture-tools {
+  position: static;
+  align-items: start;
+  margin-top: 22px;
+  min-height: 68px;
+}
+.signal-lab .fallback {
+  transform: perspective(900px) rotateY(var(--preview-angle, 0deg)) scale(1.08);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    align-content: end;
+    min-height: 560px;
+    padding-bottom: 116px;
+  }
+  .hero-media img {
+    object-position: 66% 54%;
+  }
+  .hero-copy h1 {
+    display: block;
+    font-size: clamp(70px, 19vw, 132px);
+  }
+  .hero-copy h1 span + span {
+    margin-top: 0.03em;
+  }
+  .hero-media::after {
+    background: linear-gradient(
+      0deg,
+      #0a0a0a 0%,
+      #0a0a0a9c 43%,
+      transparent 76%
+    );
+  }
+  .about,
+  .signal-lab {
+    grid-template-columns: 1fr;
+  }
+  .work-index a {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+  }
+  .project figure {
+    margin-top: 9px;
+  }
+  .podium article + article {
+    margin-top: 0;
+  }
+  .sculpture-stage {
+    aspect-ratio: 1.2;
+  }
+}

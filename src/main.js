@@ -88,6 +88,17 @@ effects.add(
       button.addEventListener("click", jump);
       return jump;
     });
+    const archiveLinks = all("[data-work-jump]");
+    const openArchiveProject = (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      handlers[Number(event.currentTarget.dataset.workJump)]();
+    };
+    archiveLinks.forEach((link) =>
+      link.addEventListener("click", openArchiveProject),
+    );
     const focus = (event) => {
       const slide = event.target.closest(".project");
       if (!slide) return;
@@ -101,6 +112,9 @@ effects.add(
     work.addEventListener("focusin", focus);
     return () => {
       work.removeEventListener("focusin", focus);
+      archiveLinks.forEach((link) =>
+        link.removeEventListener("click", openArchiveProject),
+      );
       work.classList.remove("pinned");
       buttons.forEach((b, i) => b.removeEventListener("click", handlers[i]));
       gsap.ticker.remove(raf);
@@ -126,6 +140,16 @@ function animateNumber(element) {
   });
 }
 effects.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.to(".hero-media img", {
+    yPercent: 15,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true,
+    },
+  });
   gsap.from(".statement .line>span", {
     yPercent: 100,
     stagger: 0.09,
@@ -226,20 +250,22 @@ rotateSculpture.onclick = () => {
   sculpture.style.setProperty("--preview-angle", angle + "deg");
   rotateModel?.();
 };
-if (!reduced.matches) {
-  import("./sculpture.js")
-    .then(({ mountSculpture }) => {
-      const rotate = mountSculpture(sculpture, reduced);
-      if (!rotate) return;
-      rotateModel = rotate;
-      sculptureTools.classList.add("can-drag");
-      if (!location.hash && window.scrollY < 25)
-        gsap.delayedCall(1.12, () => {
-          if (!reduced.matches && window.scrollY < 25) rotate(0.65);
-        });
-    })
-    .catch(() => {});
-}
+const sculptureObserver = new IntersectionObserver(
+  ([entry]) => {
+    if (!entry.isIntersecting || reduced.matches) return;
+    sculptureObserver.disconnect();
+    import("./sculpture.js")
+      .then(({ mountSculpture }) => {
+        rotateModel = mountSculpture(sculpture, reduced);
+        if (!rotateModel) return;
+        sculptureTools.classList.add("can-drag");
+        rotateModel(0.65);
+      })
+      .catch(() => {});
+  },
+  { rootMargin: "120px" },
+);
+if (!reduced.matches) sculptureObserver.observe(sculpture);
 mountPhotoGallery($(".photo-gallery"), CONFIG.photography, reduced);
 const strip = $(".film-strip");
 all("[data-film]").forEach(

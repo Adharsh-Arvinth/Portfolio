@@ -112,7 +112,7 @@ export function mountSculpture(root, reduced) {
     visible = entry.isIntersecting;
     if (visible) request();
   }).observe(root);
-  const hero = root.closest(".hero");
+  const hero = root.closest(".sculpture-stage");
   let drag;
   let restY = targetY;
   hero.addEventListener("pointerdown", (event) => {

@@ -5,8 +5,8 @@ export const CONFIG = {
   title: "Adharsh Arvinth | Telemetry",
   description:
     "Data science, machine learning research and selected engineering work by Adharsh Arvinth.",
-  siteUrl: "https://adharsh-arvinth.github.io/Portfolio/",
-  ogImage: "quantum.webp.jpg",
+  siteUrl: "https://adharsh-telemetry.vercel.app/",
+  ogImage: "circuit.jpg",
   navigation: [
     ["about", "About"],
     ["work", "Work"],
@@ -36,6 +36,9 @@ export const CONFIG = {
     rotate: "Rotate in 3D",
     drag: "Drag the rings",
     pointer: "Move your cursor",
+    sculptureTitle: "Signal in motion",
+    sculptureCopy:
+      "A small experiment in making data feel physical. The rings follow your cursor or a swipe.",
   },
   about: {
     title: "About",
@@ -52,6 +55,7 @@ export const CONFIG = {
   },
   work: {
     title: "Selected work",
+    indexLabel: "Browse projects",
     projects: [
       {
         title: "Agentic Code Intelligence",
