@@ -1,7 +1,7 @@
 import "./style.css";
 import "./photo-gallery.css";
 import "./project-shelf.css";
-import "./search-study.css";
+import "./featured-project.css";
 import "./flight-hero.css";
 import "lenis/dist/lenis.css";
 import Lenis from "lenis";
@@ -21,31 +21,6 @@ if (!reduced.matches) {
     .catch(() => {});
 }
 mountProjectShelf($(".project-shelf"), reduced);
-const search = $(".search-study");
-const searchButtons = [...search.querySelectorAll("[data-example]")];
-const searchResults = [...search.querySelectorAll(".search-result")];
-search.querySelector(".search-options").hidden = false;
-searchButtons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    if (button.getAttribute("aria-pressed") === "true") return;
-    searchButtons.forEach((each, i) => {
-      each.setAttribute("aria-pressed", i === index);
-      searchResults[i].hidden = i !== index;
-    });
-    if (!reduced.matches)
-      gsap.fromTo(
-        searchResults[index],
-        { y: 8, opacity: 0.45 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.4,
-          ease: "power3.out",
-          overwrite: true,
-        },
-      );
-  });
-});
 const effects = gsap.matchMedia();
 effects.add(
   "(min-width: 761px) and (min-height: 660px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
@@ -148,6 +123,21 @@ function animateNumber(element) {
   });
 }
 effects.add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.fromTo(
+    ".featured-image img",
+    { scale: 1.11, yPercent: -3 },
+    {
+      scale: 1,
+      yPercent: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".featured-image",
+        start: "top 95%",
+        end: "center 52%",
+        scrub: true,
+      },
+    },
+  );
   gsap.from(".statement .line>span", {
     yPercent: 100,
     stagger: 0.09,

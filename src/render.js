@@ -27,8 +27,8 @@ export function render(c) {
 <main id="main" tabindex="-1">
 <div class="flight-chapter"><section class="hero flight-hero"><div class="flight-world" aria-hidden="true"><canvas></canvas></div>
 <div class="hero-copy"><p class="eyebrow">${escape(c.hero.role)} <span>·</span> ${escape(c.hero.location)}</p><h1 aria-label="${escape(c.name.join(" "))}">${c.name.map((word) => `<span aria-hidden="true"><b>${escape(word)}</b></span>`).join("")}</h1><p class="hero-summary">${escape(c.hero.aside)}</p><a href="#work" class="hero-work">${escape(l.scroll)} <span aria-hidden="true">↘</span></a><span class="flight-hint">${escape(c.hero.flightHint)} <span aria-hidden="true">↓</span></span></div>
-</section></div><div class="section hero-experiment">${renderSearch(c.hero.search)}</div><section id="about" class="section about"><div class="eyebrow">${escape(c.about.title)}</div><div><p class="statement">${c.about.lines.map((line) => `<span class="line"><span>${escape(line)}</span></span>`).join(" ")}</p><p class="muted">${escape(c.about.detail)}</p><dl class="stats">${c.about.stats.map((s) => `<div><dd data-number="${s.value}" data-suffix="${escape(s.suffix)}">${s.value}${escape(s.suffix)}</dd><dt>${escape(s.label)}</dt></div>`).join("")}</dl></div></section>
-<section id="work"><div class="section work-heading">${title(c.work.title)}${renderProjectShelf(c.work)}</div><div class="work-window"><div class="work-track">${c.work.projects.map((p, i) => `<article class="project" id="project-${i + 1}"><div class="project-text"><div class="eyebrow"><i></i>${escape(p.type)}</div><h3>${escape(p.title)}</h3><p>${escape(p.description)}</p><ul class="tags">${p.tags.map((t) => `<li>${escape(t)}</li>`).join("")}</ul><div class="links">${link(l.source, p.source)}${link(l.live, p.demo)}</div></div><figure>${artwork(p)}<figcaption>${p.metric ? `<strong${/^\d+(\.\d+)?%?$/.test(p.metric) ? ` data-number="${Number.parseFloat(p.metric)}" data-suffix="${p.metric.endsWith("%") ? "%" : ""}"` : ""}>${escape(p.metric)}</strong>` : ""}<span>${escape(p.metricLabel)}</span></figcaption></figure></article>`).join("")}</div><div class="work-nav" role="group" aria-label="${escape(c.work.title)}">${c.work.projects.map((p, i) => `<button type="button" data-project="${i}" aria-label="${escape(p.title)}" aria-pressed="${i === 0}">${String(i + 1).padStart(2, "0")}</button>`).join("")}</div></div></section>
+</section></div><section id="work">${renderFeatured(c.work)}<div class="section work-heading" id="project-archive">${title(c.work.title)}${renderProjectShelf(c.work)}</div><div class="work-window"><div class="work-track">${c.work.projects.map((p, i) => `<article class="project" id="project-${i + 1}"><div class="project-text"><div class="eyebrow"><i></i>${escape(p.type)}</div><h3>${escape(p.title)}</h3><p>${escape(p.description)}</p><ul class="tags">${p.tags.map((t) => `<li>${escape(t)}</li>`).join("")}</ul><div class="links">${link(l.source, p.source)}${link(l.live, p.demo)}</div></div><figure>${artwork(p)}<figcaption>${p.metric ? `<strong${/^\d+(\.\d+)?%?$/.test(p.metric) ? ` data-number="${Number.parseFloat(p.metric)}" data-suffix="${p.metric.endsWith("%") ? "%" : ""}"` : ""}>${escape(p.metric)}</strong>` : ""}<span>${escape(p.metricLabel)}</span></figcaption></figure></article>`).join("")}</div><div class="work-nav" role="group" aria-label="${escape(c.work.title)}">${c.work.projects.map((p, i) => `<button type="button" data-project="${i}" aria-label="${escape(p.title)}" aria-pressed="${i === 0}">${String(i + 1).padStart(2, "0")}</button>`).join("")}</div></div></section>
+<section id="about" class="section about"><div class="eyebrow">${escape(c.about.title)}</div><div><p class="statement">${c.about.lines.map((line) => `<span class="line"><span>${escape(line)}</span></span>`).join(" ")}</p><p class="muted">${escape(c.about.detail)}</p><dl class="stats">${c.about.stats.map((s) => `<div><dd data-number="${s.value}" data-suffix="${escape(s.suffix)}">${s.value}${escape(s.suffix)}</dd><dt>${escape(s.label)}</dt></div>`).join("")}</dl></div></section>
 <section class="section skills">${title(c.skills.title)}<div class="skill-grid">${c.skills.groups.map((g) => `<article><h3>${escape(g.name)}</h3><ul class="tags">${g.items.map((v) => `<li>${escape(v)}</li>`).join("")}</ul></article>`).join("")}</div></section>
 <section class="section research">${title(c.research.title)}<div class="podium">${c.research.entries.map((r) => `<article><div class="eyebrow"><i></i>${escape(r.type)}</div><h3>${escape(r.title)}</h3>${r.description ? `<p>${escape(r.description)}</p>` : ""}${r.links.map((a) => link(a.label, a.url)).join("")}</article>`).join("")}</div></section>
 ${c.LETTERBOXD_USERNAME ? `<section id="offscreen" class="section movies">${title(c.movies.title)}<p class="muted">${escape(c.movies.subtitle)}</p><div class="film-strip" tabindex="0" aria-label="${escape(c.movies.title)}" data-lenis-prevent><p class="film-status" role="status">${escape(c.LETTERBOXD_USERNAME ? c.movies.loading : c.movies.offline)}</p></div><div class="film-nav" hidden><button data-film="-1" aria-label="${escape(l.previous)}">←</button><button data-film="1" aria-label="${escape(l.next)}">→</button></div>${link(l.filmProfile, c.LETTERBOXD_USERNAME ? `https://letterboxd.com/${encodeURIComponent(c.LETTERBOXD_USERNAME)}/` : "", "film-profile")}<small class="tmdb muted" hidden>${escape(l.tmdb)}</small></section>` : ""}
@@ -36,23 +36,19 @@ ${c.LETTERBOXD_USERNAME ? `<section id="offscreen" class="section movies">${titl
 <section id="contact" class="section contact">${title(c.contact.title)}<p>${escape(c.contact.detail)}</p>${link(c.contact.cta, c.contact.email ? `mailto:${c.contact.email}` : c.contact.socials[0]?.url, "magnet")}<div class="links">${c.contact.email ? `<span class="contact-email">${escape(c.contact.email)}</span>` : ""}${c.contact.socials.map((a) => link(a.label, a.url)).join("")}${c.contact.resume ? `<a href="${asset(c.contact.resume)}" download>${escape(l.resume)} ↓</a>` : ""}</div></section></main><footer><a class="mark" href="#main"><i></i>${escape(c.brand)}</a><a href="#main">${escape(l.top)} ↑</a></footer>`;
 }
 
-function renderSearch(search) {
-  return `<section class="search-study" aria-labelledby="search-title">
-    <div class="search-head"><h2 id="search-title">${escape(search.title)}</h2><small>${escape(search.note)}</small></div>
-    <div class="search-options" role="group" aria-label="${escape(search.optionsLabel)}" hidden>${search.examples.map((example, index) => `<button type="button" data-example="${index}" aria-pressed="${index === 0}">${escape(example.label)}</button>`).join("")}</div>
-    <div class="search-results" aria-live="polite">${search.examples
-      .map(
-        (
-          example,
-          index,
-        ) => `<article class="search-result" ${index === 0 ? "" : "hidden"}>
-      <p class="search-query"><span aria-hidden="true">›</span>${escape(example.query)}</p>
-      <div class="search-connection" aria-hidden="true"><i></i></div>
-      <div class="search-answer"><span class="search-answer-title">${escape(example.name)}</span><pre><code>${escape(example.code)}</code></pre></div>
-    </article>`,
-      )
-      .join("")}</div>
-  </section>`;
+function renderFeatured(work) {
+  const { featured } = work;
+  const project = work.projects.find((item) => item.demo === featured.demo);
+  if (!project) return "";
+  return `<article class="featured-project" aria-labelledby="featured-title">
+    <div class="featured-intro">
+      <p class="eyebrow">${escape(project.title)}</p>
+      <h2 id="featured-title">${escape(featured.headline)}</h2>
+      <p>${escape(featured.summary)}</p>
+      <div class="featured-actions">${link(featured.cta, project.demo, "featured-live")}<a href="#project-archive">${escape(work.indexLabel)} <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="featured-image"><img src="${asset(featured.image)}" alt="${escape(featured.alt)}" width="1440" height="900" loading="lazy" decoding="async"></figure>
+  </article>`;
 }
 function renderProjectShelf(work) {
   return `<div class="project-shelf">

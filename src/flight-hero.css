@@ -68,14 +68,6 @@
 .flight-hero .hero-work {
   margin-top: 17px;
 }
-.hero-experiment {
-  padding-block: clamp(30px, 6vw, 80px);
-  background: #171516;
-}
-.hero-experiment .search-study {
-  max-width: 840px;
-  margin-inline: auto;
-}
 @media (max-width: 760px) {
   .flight-chapter.flight-active {
     min-height: 169svh;

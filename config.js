@@ -35,31 +35,6 @@ export const CONFIG = {
     flightHint: "Scroll to fly through",
     aside:
       "I build machine learning tools for search, vision, and systems that adapt.",
-    search: {
-      title: "From question to code",
-      note: "Illustrated search",
-      optionsLabel: "Choose a sample query",
-      examples: [
-        {
-          label: "Find duplicates",
-          query: "Which values appear more than once?",
-          name: "Count repeated values",
-          code: "from collections import Counter\n\ncounts = Counter(values)\nrepeated = [x for x in counts if counts[x] > 1]",
-        },
-        {
-          label: "Group records",
-          query: "Put records with the same category together.",
-          name: "Group by category",
-          code: "from collections import defaultdict\n\ngroups = defaultdict(list)\nfor record in records:\n    groups[record.category].append(record)",
-        },
-        {
-          label: "Keep the latest",
-          query: "Keep the newest record for each ID.",
-          name: "Deduplicate by timestamp",
-          code: "latest = {}\nfor row in sorted(rows, key=lambda r: r.timestamp):\n    latest[row.id] = row",
-        },
-      ],
-    },
   },
   about: {
     title: "About",
@@ -77,6 +52,15 @@ export const CONFIG = {
   work: {
     title: "Selected work",
     indexLabel: "Browse projects",
+    featured: {
+      demo: "https://adaptive-self-healing-framework-for.vercel.app/",
+      headline: "When a model fails",
+      summary:
+        "Break a quantum classifier in the live lab, then follow how it detects the fault and recovers.",
+      cta: "Open the live lab",
+      image: "featured-quantum-lab.jpg",
+      alt: "Dashboard from the live self-healing quantum machine learning lab",
+    },
     openProject: "View project",
     previousProject: "Previous project preview",
     nextProject: "Next project preview",
