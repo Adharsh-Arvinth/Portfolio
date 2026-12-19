@@ -594,6 +594,15 @@ footer {
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
+  .contact .links {
+    row-gap: 4px;
+  }
+  .contact-email {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
   .hero-copy h1 {
     font-size: clamp(76px, 23vw, 153px);
   }
